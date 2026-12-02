@@ -1,25 +1,6 @@
 % Measurements are in mm and seconds
 clearvars;
-L1 = 80.6;
-L2 = 10.0;
-W1 = 25.5;
-W2 = 9.7;
-t = 3.1;
-
-height_after = 48.0;
-total_displacement = 7.25;
-height_before = height_after - total_displacement;
-
-displacement_rate = 2; % mm / minute
-
-%% Compute the relationship between pixel and length by using measured distances
-pix_y0 = 860; pix_ye = 1418;
-pix_dy = pix_ye - pix_y0;
-pixel.h = L2 * 1e-3 / pix_dy * (-1.0);
-
-pix_x0 = 453; pix_xe = 965;
-pix_dx = pix_xe - pix_x0;
-pixel.w = W2 * 1e-3 / pix_dx;
+load("data/pixel_info.mat");
 
 %% Get Files
 resize = 0;
@@ -49,20 +30,10 @@ key_frames_id = ceil(key_frames / 3);
 
 %% DO DIC with image interpolation
 % Select convolution parameters
-paramsA.name = "parametersA";
-paramsA.LS = 8;
-paramsA.LG = 20;
-paramsA.skip = 12;
-
-paramsB.name = "parametersB";
-paramsB.LS = 12;
-paramsB.LG = 24;
-paramsB.skip = 12;
-
 paramsC.name = "parametersC";
-paramsC.LS = 20;
-paramsC.LG = 32;
-paramsC.skip = 12;
+paramsC.LS = 6;
+paramsC.LG = 18;
+paramsC.skip = 8;
 
 paramsD.name = "parametersD";
 paramsD.LS = 8;
@@ -79,8 +50,7 @@ paramsF.LS = 20;
 paramsF.LG = 32;
 paramsF.skip = 8;
 
-% allParams = {paramsA, paramsB, paramsC, paramsD, paramsE, paramsF};
-allParams = {paramsB, paramsE};
+allParams = {paramsC, paramsD, paramsE, paramsF};
 
 %% Do image interpolation dic
 subpixel.mode = "interpolate_image";
@@ -91,13 +61,12 @@ for params = allParams
     ProcessParameters(filenames, key_frames_id, window_small, pixel, resize, params{1}, "int_img", subpixel);
 end
 
-%% Do loss interpolation
-subpixel.mode = "interpolate_loss";
-subpixel.order = 3;
+%% No subpixel refinement
+subpixel.mode = "none";
 
 % Load images
 for params = allParams
-    ProcessParameters(filenames, key_frames_id, window_small, pixel, resize, params{1}, "int_loss", subpixel);
+    ProcessParameters(filenames, key_frames_id, window_small, pixel, resize, params{1}, "none", subpixel);
 end
 
 %% 

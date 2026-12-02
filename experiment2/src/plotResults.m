@@ -5,8 +5,11 @@ nframes = numel(key_frames_id);
 epsmin_perc = 4;
 lossmin_rad = pi/4;
 
+resize = 0;
+GetDICFileInfo;
+
 form = "int_img";
-params = "parametersB";
+params = "parametersE";
 titles = 'ABCDEFG';
 
 domask = 1;
@@ -14,7 +17,7 @@ nclusters = 2;
 
 fig = figure("Color", "w");
 theme(fig, "light");
-t = tiledlayout(4, nframes + 1, ...
+t = tiledlayout(5, nframes + 1, ...
     'Padding', 'tight', ...
     'TileSpacing', 'none');
 
@@ -43,8 +46,8 @@ for i = 1:numel(key_frames_id)
         end
     end
     
-    fields = {'e1', 'e2', 'th', 'loss'};
-    fields_names = {"$\Delta \epsilon_{1}$ [\%]", "$\Delta \epsilon_{2}$ [\%]", "$\varphi [rad]$", "$loss$ [rad]"};
+    fields = {'e1', 'e2', 'th', 'loss', 'img'};
+    fields_names = {"$\Delta \epsilon_{1}$ [\%]", "$\Delta \epsilon_{2}$ [\%]", "$\varphi [rad]$", "$loss$ [rad]", "image"};
     
     if (domask)
         size_img = size(S.exx);
@@ -69,22 +72,30 @@ for i = 1:numel(key_frames_id)
             field_data = data.(fields{k})*100;
         elseif (k == 3)
             field_data = data.(fields{k});
-        else
+        elseif (k == 4)
             field_data = acos(data.(fields{k}));
+        else
+            img = ReadDICFile(filenames{frame}, resize);
+            img = GetSubimage(img, window);
+            field_data = img;
         end
     
         % Mask out bad values
-        bad = ~isfinite(field_data);
-        if domask
-            bad = bad | mask;
+        if (k < 5)
+            bad = ~isfinite(field_data);
+            if domask
+                bad = bad | mask;
+            end
+        
+            field_data(bad) = 0;   % placeholder value
+            h = imagesc(field_data);
+            h.AlphaData = ~bad;
+        else
+            h = imagesc(field_data);
         end
         
-        field_data(bad) = 0;   % placeholder value
-        h = imagesc(field_data);
-        h.AlphaData = ~bad;
-        
         % Fix axis to look nice
-        axis("tight")
+        axis("tight", "image")
         xticks({});
         yticks({});
         
@@ -100,9 +111,12 @@ for i = 1:numel(key_frames_id)
         elseif (k == 3) 
             clim([0, pi]);
             colormap(gca, "copper");
-        else
+        elseif (k == 4)
             clim([0, lossmin_rad]);
             colormap(gca, "copper");
+        else
+            clim([0, 1]);
+            colormap(gca, "gray");
         end
     
         % Set colorbar if to the very right
@@ -123,7 +137,7 @@ end
 % Fix aspect
 % I want the width to be 20 cm, so the height must be 20cm * (rows*imgW/cols*imgH) to match
 width = 20;
-height = 20 * ((3 * size_img(1)) / ((nframes) * size_img(2)));
+height = 20 * ((5 * size_img(1)) / ((nframes) * size_img(2)));
 
 set(fig, "Units", "centimeters");
 set(fig, "Position", [0, 0, width, height]);

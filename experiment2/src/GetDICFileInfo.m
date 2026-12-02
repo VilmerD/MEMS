@@ -11,21 +11,15 @@ end
 % Select operating window
 window_big.rows = [1240, 3760];
 window_big.cols = [2440, 4160];
-% window_small.rows = [2140, 2660];
-% window_small.cols = [2940, 3660];
+window_big = getHW(window_big, resize);
 
 window_small.rows = [2080, 2720];
 window_small.cols = [2880, 3720];
-if (resize)
-    window_big.rows = window_big.rows/4;
-    window_big.cols = window_big.cols/4;
-    window_small.rows = window_small.rows/4;
-    window_small.cols = window_small.cols/4;
-end
-window_big.H = window_big.rows(2) - window_big.rows(1);
-window_big.W = window_big.cols(2) - window_big.cols(1);
-window_small.H = window_small.rows(2) - window_small.rows(1);
-window_small.W = window_small.cols(2) - window_small.cols(1);
+window_small = getHW(window_small, resize);
+
+window_bottom.rows = [2700, 4000];
+window_bottom.cols = [2440, 4160];
+window_bottom = getHW(window_bottom, resize);
 
 % Read force-displacement data
 force_data = importdata("../experiment1/data/force.txt");
@@ -38,3 +32,13 @@ force = force - force(end);
 force = force * force_scaling;
 
 sample_rate_force = mean(times(2:end) - times(1:end-1));
+displacement_rate_mpers = (2e-3)/60; %
+
+function window = getHW(window, resize)
+if (resize)
+    window.rows = window.rows/4;
+    window.cols = window.cols/4;
+end
+window.H = window.rows(2) - window.rows(1);
+window.W = window.cols(2) - window.cols(1);
+end

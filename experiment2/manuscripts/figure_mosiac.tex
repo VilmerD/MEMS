@@ -10,7 +10,7 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-\graphicspath{{../figures}}
+\graphicspath{{../results}}
 
 %%%%%%%%%%% MATH %%%%%%%%%%%%
 \usepackage{amsmath}
@@ -29,11 +29,12 @@
 \begin{document}
 	
 	\begin{tikzpicture}
-		\node[] (C) at (0, 0) %
-			{\includegraphics[height=6cm]{sample_sketch.png}};
-		\node[anchor=north, text width=3.4cm] at (C.south) {(a) Sketch of sample.};
+		\coordinate (ORIG) at (0, 0);
+%		\node[] (C) at (0, 0) %
+%			{\includegraphics[height=6cm]{sample_sketch.png}};
+%		\node[anchor=north, text width=3.4cm] at (C.south) {(a) Sketch of sample.};
 		
-		\node[anchor=south west] (A) at ($(C.south east)+(5mm,0)$) %
+		\node[anchor=south west] (A) at (ORIG) %
 			{\includegraphics[height=6cm]{view_1_cropped.jpeg}};
 		\node[anchor=north, text width=6cm] at (A.south) {(b) Sample mounted in machine.};
 		
@@ -41,19 +42,29 @@
 			{\includegraphics[height=6cm]{view_2_cropped.jpeg}};
 		\node[anchor=north, text width=4cm] at (B.south) {(c) Zoomed in view of sample after tensile test.};
 		
-		\coordinate (O) at (5.8, 0);
-		\coordinate (L1A) at ($(O) + ( 0.5,  1.5)$);
+		\coordinate (O) at (3.5, 3.0);
+		\coordinate (L1A) at ($(O) + ( 0.1,  1.5)$);
 		\coordinate (L1B) at ($(O) + (-0.3,  1.2)$);
 		\coordinate (L2B) at ($(O) + (-0.3, -0.5)$);
-		\coordinate (L3A) at ($(O) + ( 0.5, -1.5)$);
+		\draw[-Latex, color=yellow] (L1A) -- (L1B);
+		\draw[-Latex, color=yellow] (L1A) -- (L2B) %
+			node[at start,anchor=south, text width=1cm]{\textbf{holding grips}};
+			
+			
+		\coordinate (L3A) at ($(O) + (-1.0, -0.8)$);
 		\coordinate (L3B) at ($(O) + (-1.2,  0.0)$);
-		\draw[-Latex, color=blue] (L1A) -- (L1B);
-		\draw[-Latex, color=blue] (L1A) -- (L2B) %
-			node[at start,anchor=west, text width=2cm]{top/bottom holding grips};
-			
-			
 		\draw[-Latex, color=green] (L3A) -- (L3B) %
-			node[at start, anchor=west, text width=2cm]{sample};
+			node[at start, anchor=north, text width=1cm]{\textbf{sample}};
+			
+		\coordinate (L4A) at ($(O) + ( 2.0, -2.0)$);
+		\coordinate (L4B) at ($(O) + ( 2.0, -1.5)$);
+		\draw[-Latex, color=green] (L4A) -- (L4B)%
+			node[at start, anchor=north, text width=1cm]{\textbf{camera}};
+			
+		\coordinate (L4A) at ($(O) + ( 3.4,  1.5)$);
+		\coordinate (L4B) at ($(O) + ( 3.0,  0.5)$);
+		\draw[-Latex, color=blue] (L4A) -- (L4B)%
+			node[at start, anchor=south, text width=2cm]{\textbf{lighting apperatus}};
 		
 	\end{tikzpicture}
 	
