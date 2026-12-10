@@ -31,7 +31,7 @@ params.loss = 1.0;
 
 % Plot the row of new data after each row is done
 if (doplotdiff)
-    plots = PlotDICResults(CurrImage, PrevImage, window, data, 20e-2, "jet");
+    plots = PlotDICData(CurrImage, PrevImage, window, data, 20e-2, "jet");
 end
 
 % for each grid point on the current image
@@ -80,7 +80,7 @@ for r = rpoints
 
     % Plot row results
     if (doplotdiff)
-        UpdateDICResults(plots, data)
+        UpdateDICData(plots, data)
     end
 end
 

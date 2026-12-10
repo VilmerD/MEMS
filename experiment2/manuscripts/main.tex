@@ -1,3 +1,4 @@
+
 % Self-contained local starter inspired by the NTNU Laboratory Report in Physics
 % template by Vebjorn S. Forde (CC BY 4.0):
 % https://www.overleaf.com/latex/templates/ntnu-laboratory-report-in-physics/zrkxstqtpdpv
@@ -17,7 +18,6 @@
 \geometry{margin=25mm}
 \usepackage{microtype}
 \usepackage{graphicx}
-\usepackage{amsmath,amssymb}
 \usepackage{siunitx}
 \usepackage{booktabs}
 \usepackage{float}
@@ -25,6 +25,7 @@
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers]{natbib}
+
 
 % ---------- Report details: edit these ----------
 \newcommand{\reporttitle}{Uniaxial Tensile Test of Polycarbonate with DIC}
@@ -45,6 +46,8 @@
 \usepackage{xspace}
 \usepackage{array}
 \usepackage{mathtools}
+\usepackage{mathrsfs}%
+
 \newcommand{\bm}[1]{\text{\boldmath{$#1$}}}
 
 \graphicspath{{../results/}, {../figures/}}
@@ -52,58 +55,35 @@
 \begin{document}
 	
 	\begin{frontmatter}
-	
+		
 		\title{\reporttitle}
 		\author{\studentname}
 		\address{\course\\\institution}
 		
 		\begin{abstract}
-			In this experiment we use digital image correlation (DIC) to perform full-field measurements of a polycarbonate sample subject to uniaxial tension. A tensile testing rig is used to subject the sample to a constant rate of displacement of $2\,\text{mm}/\text{minute}$, and the force is measured with a load cell. Simultaneously, the sample is photographed with an interval of one image per $3\,\text{seconds}$, which are used to recover the surface strain field. Using the strain fields we are able to relate the measured load with the deformation of the sample, and make some guesses at the failure modes. In future works we aim to use stereographic DIC to capture the out-of plane deformation, which was observed to be significant. 
+			In this experiment, we use digital image correlation (DIC) to perform full-field measurements of a polycarbonate sample subjected to uniaxial tension. A tensile testing rig applies a constant displacement rate of $2\,\text{mm}/\text{minute}$, and a load cell measures the force. Simultaneously, the sample is photographed once every $3\,\text{seconds}$. These images are used to recover the surface strain field. The strain fields allow us to relate the measured load to the sample deformation and make preliminary inferences about possible failure modes. In future work, we aim to use stereoscopic DIC to capture the out-of-plane deformation, which was observed to be significant. 
 		\end{abstract}
 		
 		\begin{keyword}
-			DIC \sep polycarbonate \sep figure
+			DIC \sep polycarbonate \sep tensile testing
 		\end{keyword}
-	
+		
 	\end{frontmatter}
 	
 	\section{Introduction}
-	This report is concerned with the digital image correlation (DIC) of a polycarbonate sample subject to uniaxial tension. This is an extension of a previous experiment in which only the force-displacement data was analyzed. To avoid repeating myself i will refer to the report, found in \ref{app:report1} for an introduction to the experiment.
+	This report is concerned with the digital image correlation (DIC) of a polycarbonate sample subject to uniaxial tension. This report extends a previous experiment in which only the force-displacement data were analyzed. To avoid repetition, I refer to the report reproduced in \ref{app:report1} for an introduction to the experiment.
 	
 	
 	% Introduction to DIC
-	As mentioned in the previous report, the force-displacement data gathered via the strain gauge does not contain any information about the local deformation of the sample. Since we're considering deformable bodies, and not rigid bodies, the deformation state in the sample will vary throughout it's geometry. Thus we require full-field measurements of the deformation state if we want to be able to analyze the material behavior.
-	
-	Full-field measurements are roughly divided into destructive and non-destructive methods \textcolor{red}{ref to something here}, of which photo-DIC \textcolor{red}{what's this actually called?} is a common non-destructive alternative. Partially due to its ease of use, at least compared to alternatives such as X-ray or neutron tomography. 
-	
-	% Intro should not explain the method, maybe just compare some popular DIC methods and discuss local versus global and incremental versus cumulative DIC
-	
-	% in-situ????
-	
-	%
-	In 2D camera-DIC, the sample is imaged throughout the experiment. As a post-processing step, the images are 
-	
-	% how do you even explain DIC?
-	
-	% something about the speckle pattern
-	
-	% something about comparing small regions at a time (local DIC)
-	
-	% 
-	Additionally, to be able to compare image segments in the proceeding DIC step the sample must have a texture on its surface. 
-	
-	
-	To perform 2D camera-DIC we 
+	As mentioned in the previous report, the force-displacement data gathered using the strain gauge do not contain information about the local deformation of the sample. Because the sample is deformable rather than rigid, its deformation state varies throughout its geometry. Thus, full-field measurements of the deformation state are needed to analyze the material behavior. In this experiment, we perform a tensile test on a polycarbonate sample, as in the previous experiment, and additionally apply planar DIC to photographs taken during the test.
 	
 	\section{Method}
+	The first part of the experiment consists of conducting the tensile test and collecting data. The second part consists of applying digital image correlation to the collected images.
 	
 	\subsection{Experimental setup}
-	In this experiment we use the same method as in the previous experiment, except we add both a camera and lighting equipment to capture images of the sample throughout the tensile test.
+	The same experimental method as in the previous experiment is used, with the addition of a camera and lighting equipment to capture images of the sample throughout the tensile test.
 	
-	
-	We begin by applying a texture to the sample, which in this experiment consists black ink sprayed over the specimen's surface.
-	
-	The camera (detector) is mounted in front of the sample. To illuminate the sample, a light is placed to the right of the camera, as per Figure \ref{fig:method:experimental_setup}.
+	We begin by applying a texture to the sample. In this experiment, the texture consists of black ink sprayed over the specimen's surface. The camera (detector) is then mounted in front of the sample and set to capture one image every 3 seconds. To illuminate the sample, a light is placed to the right of the camera, as shown in Figure \ref{fig:method:experimental_setup}. A load cell measures the applied force every $0.62\,\text{s}$. The rig is set to displacement controlled loading with a fixed rate of $2\,\text{mm}/\text{minute}$. When the rig is started, the load acquisition and camera are started simultaneously. The sample is then loaded until failure. 
 	
 	\begin{figure}
 		\centering
@@ -112,57 +92,57 @@
 		\label{fig:method:experimental_setup}
 	\end{figure}
 	
-	
-	% After the experiment part, how the DIC is actually performed. 
-	
-	% Note about sampling frequency of load cell
-	
-	% Note about sampling frequency of camera
-	
-	\subsection{DIC}
-	
+	\subsection{Digital Image Correlation}
 	
 	% Subpixel refinement
-	In local DIC, for each strain measurement, we take a reference image $\mathcal{F}$ and the current image $\mathcal{G}$. We then proceed by considering one region of the specimen at a time, represented by the motif $\mathcal{M}\subset\mathcal{F}$. To compute the displacement of points near the region of interest, we compare $\mathcal{M}$ with equally sized regions sub-regions $\mathcal{H}$ of $\mathcal{G}$. For each subregion $\mathcal{H}$ the correlation is evaluated and stored. The $\mathcal{H}$ for which the loss attains it's maximum defines the displacement of the original region of interest.  
+	In DIC, we generally seek to measure the movement of particles in a sample by correlating images of the sample taken at different times. In local DIC, for each strain measurement, we take a reference image $\mathcal{F}$ and the current image $\mathcal{G}$. We then proceed by considering one region of the specimen at a time, represented by the motif $\mathcal{M}\subset\mathcal{F}$. To compute the displacement of points in the region of interest, we compare $\mathcal{M}$ with equally sized sub-regions $\mathcal{H}$ of $\mathcal{G}$. For each subregion $\mathcal{H}$, the correlation is evaluated and stored. The subregion for which the correlation reaches its maximum defines the displacement of the original region of interest.  
 	
-	In practice, the displacement of any region of the sample may take on any finite displacement. In fact, it may also rotate and warp. However, in comparing sub-regions of the \textit{images}, the displacement may only be an integer multiple of the pixel size in any given direction. Thus using the outlined approach, in the best case we get a rounding error of the displacements. The strain fields, which are gradients of the displacements, may have very large jumps in regions where the actual displacement modulo the pixel size is close to $0.5$ pixel sizes, or very small gradients in regions where the actual displacement modulo the pixel size is close to $0$. This is not a new problem, common remedies are interpolation of the output or input, or so-called optical flow.
+	In practice, the displacement of any region of the sample may take on any finite displacement. In fact, it may also rotate and warp. However, in comparing sub-regions of the \textit{images}, the displacement may only be an integer multiple of the pixel size in any given direction. Thus, this approach introduces a rounding error in the displacement field, with a maximum magnitude of half a pixel in each direction. Because strain is computed from displacement gradients, this quantization can produce large jumps where the displacement modulo the pixel size is close to $0.5$ pixels, or very small gradients where it is close to $0$. This is a well-known problem. Common remedies include input or output interpolation and optical-flow methods.
 	
-	In interpolating the input, we let the displacements be real numbers and pose the cross-correlation search as an optimization problem, which can be solved with gradient descent. When evaluating the cross-correlation we require an subpart of the image, which is given by interpolating the image given the displacement. \textcolor{red}{refine this statement}. The benefit to this method is that any model of the deformation can be built, which allows for stretches and rotations, for example. This does lead to a somewhat more complex implementation, however. 
+	With input interpolation, displacements can take real values, and the correlation is maximized over the allowable displacements. This optimization can be solved, for example, using gradient descent. Each time the cross-correlation is evaluated, we need a matrix of pixel values corresponding to the current displacement estimate. These values are obtained by interpolating the image at subpixel locations. The benefit of this method is that it can accommodate deformation models that include, for example, stretches and rotations, at the cost of increased computation time.
 	
-	In interpolating the output, we proceed as before, but once all the grid-points have been considered, we build an interpolation of the cross-correlation which spans not only the integers but also the in-between real values, and minimize the loss over those values. The benefit being it's relatively simple.
+	In interpolating the output, we proceed with the discrete pixel evaluation, but once all the grid-points have been considered, we build an interpolation of the cross-correlation which spans not only the integers but also the in-between real values, and maximize the correlation over those values. Its benefit is its relative simplicity.
 	
-	In practice, we expect that the displacements of points should be local, meaning we restrict the search to a subwindow of the current image.
+	In practice, we expect the displacements to be local, so we do not need to search the entire image for each window. Instead, we restrict the search to a subwindow of the current image centered on the expected location. Furthermore, to reduce bias between consecutive windows, every $\mathtt{s}$ rows and columns are skipped (the skip distance).
 	
 	\subsection{Correlation function}
 	% Correlation function
-	Before discussing correlation functions, its worth revisiting the definition of the angle $\theta_{uv} \in [0,\,\pi/2]$ between two vectors $u,\, v \in \mathbb{R}^n$, given by
+	Before discussing correlation functions, it is worth revisiting the definition of the angle $\theta_{uv} \in [0,\,\pi]$ between two vectors $u,\, v \in \mathbb{R}^n$, given by
 	\begin{equation}
 		f_{cc}(u, v) = \frac{u\cdot v}{||u||_2 ||v||_2} = \cos{\theta_{uv}}.
 	\end{equation}
-	If two vectors $u$ and $v$ are orthogonal, then their inner product is zero and hence $\theta = \frac{\pi}{2}$. On the other hand, if they are parallel, then $\cos{\theta} = 1$, and hence $\theta=0$. In this experiment we use the zero-normalized cross-correlation (ZNCC), which given two images $F,\,G \in \mathbb{R}^{n\times n}$ is defined as
+	If two vectors $u$ and $v$ are orthogonal, then their inner product is zero and hence $\theta = \frac{\pi}{2}$. If the vectors are parallel and point in the same direction, then $\cos{\theta}=1$ and $\theta=0$. If they point in opposite directions, then $\cos{\theta}=-1$ and $\theta=\pi$. In this experiment we use the zero-normalized cross-correlation (ZNCC), which, given two images $F,\,G \in \mathbb{R}^{n\times n}$ is defined as
 	\begin{equation}
 		f_{ZNCC}(F, G) = f_{cc}(\textsc{FL}(F) - \mu(F), \textsc{FL}(G) - \mu(G)),
 	\end{equation}
-	where $\textsc{FL}(X)$ flattens the $n\times n$ image $X\in \mathbb{R}^{n\times n}$ to the vector $x\in \mathbb{R}^{n^2}$ and $\mu(x)$ computes the mean value of $x$. 
+	where $\textsc{FL}(X)$ flattens the $n\times n$ image $X\in \mathbb{R}^{n\times n}$ to the vector $x\in \mathbb{R}^{n^2}$ and $\mu(x)$ computes the mean value of $x$. Note here that if two images are the same, then their flattened vector counterparts are parallel and the correlation is one. If the flattened counterparts are orthogonal then their correlation is zero. By normalizing by the mean we correct for any bias towards more bright areas of the image. 
 	
 	\subsection{DIC algorithm}
-	The DIC algorithm implemented for this experiment is based on image interpolation. Inter-pixel values are found by interpolating neighboring images with lagrange polynomials. The displacements are found by using a simplex optimization algorithm. Due to it's sensitivity to initial guess, we choose the last displacement value as initial guess, if the correlation is high enough. Otherwise, we use find an initial guess using output-interpolation. 
+	The DIC algorithm implemented for this experiment is based on image interpolation. Inter-pixel values are found by interpolating neighboring pixel values with Lagrange polynomials. The displacements are found by using a simplex optimization algorithm. Because the optimization is sensitive to its initial guess, we use the previous displacement as the initial guess when the correlation is sufficiently high. Otherwise, we obtain an initial guess using output interpolation. 
 	
-	A motif size of $25\times25$ pixels , and the search window is $49\times49$ pixels in size, skipping $12$ pixels between each local DIC. Only the center of the sample is analyzed, as that's where the deformation is concentrated. 
-	
-	% algorithm descrption
 	
 	\subsection{Computing gradients}
-	Finally, a second order central difference scheme compute the displacement gradients, i.e.
+	Finally, a second-order central-difference scheme computes the displacement gradients, i.e.
 	\begin{align*}
-		\frac{\partial u_x^{i,j}}{\partial x} & \approx \frac{u_x^{i,j+1}-u_x^{i,j-1}}{2 \Delta x} \\
-		\frac{\partial u_x^{i,j}}{\partial y} & \approx \frac{u_x^{i+1,j}-u_x^{i-1,j}}{2 \Delta y} \\
-		\frac{\partial u_y^{i,j}}{\partial x} & \approx \frac{u_y^{i,j+1}-u_y^{i,j-1}}{2 \Delta x} \\
-		\frac{\partial u_y^{i,j}}{\partial y} & \approx \frac{u_y^{i+1,j}-u_y^{i-1,j}}{2 \Delta y} 
+		\frac{\partial u_x^{i,j}}{\partial x} &\approx \frac{u_x^{i,j+1}-u_x^{i,j-1}}{2 \Delta x}, &
+		\frac{\partial u_x^{i,j}}{\partial y} &\approx \frac{u_x^{i+1,j}-u_x^{i-1,j}}{2 \Delta y}, \\
+		\frac{\partial u_y^{i,j}}{\partial x} &\approx \frac{u_y^{i,j+1}-u_y^{i,j-1}}{2 \Delta x}, &
+		\frac{\partial u_y^{i,j}}{\partial y} &\approx \frac{u_y^{i+1,j}-u_y^{i-1,j}}{2 \Delta y}.
 	\end{align*}
-	where $u_x^{i,j}$ and $u_y^{i,j}$ denote the measured displacements at pixel row $i$ and column $j$ in the $x$ and $y$ direction, respectively. Note here $\Delta x$ and $\Delta y$ refer to the distance between two points in the displacement fields, which may be multiple pixels wide.
+	Here, $u_x^{i,j}$ and $u_y^{i,j}$ denote the measured displacements at row $i$ and column $j$ in the $x$ and $y$ directions, respectively. The quantities $\Delta x$ and $\Delta y$ are the distances between neighboring points in the displacement fields: the pixel width or height multiplied by the skip distance $\texttt{s}$.
 	
-	% Principle strains and directions?
+	\subsection{Principle Strains}
+	The principle directions of strain for a cross-section orthogonal to a principle direction is given by
+	\begin{align*}
+		\epsilon_1 & = \frac{\left(\epsilon_{xx} + \epsilon_{yy}\right)}{2} + R 
+		& \epsilon_2 & = \frac{\left(\epsilon_{xx} + \epsilon_{yy}\right)}{2} - R \\
+		R\sin(2\theta) & = \epsilon_{xy}
+		& R\cos(2\theta) & = \frac{\epsilon_{xx} - \epsilon_{yy}}{2}
+	\end{align*}
+	where 
+	\begin{equation*}
+			R = \sqrt{\left(\frac{\epsilon_{xx} - \epsilon_{yy}}{2}\right)^2 + \epsilon_{xy}^2}.
+	\end{equation*}
 	
 	% How to compute the pixel height and width.
 	\subsection{Estimating pixel height and width}
@@ -182,44 +162,60 @@
 			1 & 2 & 1 \\
 		\end{bmatrix}
 	\end{align*}
-	which gives the derivative fields $g_x$ and $g_y$. Edges can then be detected by analyzing the combined field $d = \sqrt{g_x^2 + g_y^2}$. The image is classified using a k-means clustering (with k = 2), resulting in the field shown in Figure \ref{fig:pixel_measurements}. Note that this classification only detects boundaries, which are very common in the speckle pattern on the sample, but also the boundary between the sample and the air, and the sample and the gripping arms. The difference between the last and first instance of the inside category is counted for each row and column. The number of pixels between the notches is then found by searching for the minimum value along the column, which was $512$. In the same way, the median value along the rows gives the height, $2223$ pixels. This results in the pixel size of $18.95\mu \text{m} \times 18.33\mu \text{m}$ (width height). Note that this is not the size of a pixel in the detector, but rather the size which this pixel covers on the surface of the sample. This size would change if the sample were to move along the projection axis. Finally, we note that the pixel height and width are very similar. We expect the bins in the detectors to be square, so the apparent size on the sample should also be square. The small differences are likely due to measurement errors, and image analysis errors.
-
-
+	which gives the derivative fields $g_x$ and $g_y$. Edges can then be detected by analyzing the combined field $d = \sqrt{g_x^2 + g_y^2}$. The image is classified using a k-means clustering (with $k=2$), resulting in the field shown in Figure \ref{fig:pixel_measurements}. Note that this classification only detects boundaries, which are very common in the speckle pattern on the sample, but also the boundary between the sample and the air, and the sample and the gripping arms. For each row and column, we count the distance between the first and last pixels classified as inside. The number of pixels between the notches is found by taking the minimum value across the columns, which is $512$. Similarly, the median across the rows gives the height, $2223$ pixels. These values are shown in Figure \ref{fig:pixel_measurements}. This gives apparent pixel dimensions of $18.95\,\mu\text{m} \times 18.33\,\mu\text{m}$ (width by height). Note that this is not the size of a pixel in the detector, but rather the size that this pixel covers on the surface of the sample, i.e. the apparent pixel size. This size would change if the sample were to move along the projection axis. Finally, we note that the pixel height and width are very similar. We expect the detector pixels to be square, so the apparent size on the sample should also be square. The small differences are likely due to measurement and image-analysis errors.
+	
+	
 	\begin{figure}
 		\centering
-		\includegraphics[width=\linewidth]{pixel_measurements.png}
+		\includegraphics[width=0.80\linewidth]{pixel_measurements.png}
 		\caption{Edge detection used to relate sample dimensions with pixel dimensions. Bottom left figure shows the classification. The plot above shows the estimated height, and the plot to the right shows the estimated thickness.}
 		\label{fig:pixel_measurements}
 	\end{figure}
-
+	
 	
 	\section{Results and Discussion}
-	The force-time graph is shown in figure \ref{fig:result:force_disp}. As performing the DIC for all frames would be excessive, only a few key frames, marked by red circles in the graph, are analyzed. The corresponding incremental principle strains and cross-correlation are shown in Figure \ref{fig:result:strain_interp_img}.
-	
-	Starting with frame A, the strain field looks to be quite homogeneous (at this scale) although there seems to be some concentration near the notch center. Also note the rather big estimated strains near the boundary. Since the displacement effectively being zero outside the sample this causes a jump when using the central difference scheme. To combat this we could detect the edge and use backward differential formulae c.f. \cite{iserles2009first}. Considering the principle angle field, it seems to be mostly numerical noise.
-	
-	Continuing with the peak load, i.e. frame B. We can now see a clear strain concentration, both the first principle strain, and a dip in the second principle strain, near the middle and in particular near the left notch. WE can also see some pattern emerging in the principle direction. Note also the seeming discontinuity in the center. This is likely due to symmetry. 
-	
-	Then, finally, after the peak load, i.e. frame C, we see that the strain is concentrating in two bands near the center. Note also that the correlation is a bit worse around this region. This is likely due to a change of color of the sample, caused by the large strain. We also note a loss of correlation around the right notch, due to a change of color, caused by the reflection of the light source. In fact, the boundary of these miscolored regions are very distinct features, which is reflected by the fact that the DIC is very confident.
-	
-	As the deformation continues, these high strain regions travel upward in the sample, and at the same time the mid-region necks in the out-of-plane direction. This means that there is significant deformation out-of plane, which we are unable to capture. In fact the DIC is at this point a misrepresentation in this region, so the strain measurements cannot be trusted. We also note that the correlation continues to be low at the strain bands. Some pixels are even removed in the masking process due to the low confidence in the DIC.
-	
-	Finally, for frame E we see similar trends as in the previous frame, except the bottom part of the sample is now outside the frame. We also note that there seems to be some concentrations of strain around the right notch. Unfortunately, since the correlation is lower around this region, it's difficult to determine if it's actually the start of a crack or just noise. 
-	
-	Finally, to estimate the displacement rate, which should be compared to the displacement rate of the rig, we perform the DIC for the bottom half of the sample, for all images. The displacement rate in the y-direction is shown in Figure \ref{fig:result:measured_rate}, along with the expected rate (i.e. the rate of the tensile testing rig). We note that, unfortunately, there is quite a large discrepancy. It's hard to tell what this can be due to. The pixel dimensions are measured independently, in two different ways, and give similar results. It's hard to image that they would lead to the discrepancy of $3$. 
+	The force-time graph is shown in Figure \ref{fig:result:force_disp}. Because performing DIC on all frames would be excessive, only a few key frames, marked by red circles in the graph, are analyzed. 
 	
 	\begin{figure}
 		\centering
-		\includegraphics[width=\linewidth]{force_disp.png}
-		\caption{The figure shows the forces measured using the load cell, over time. Key-frames analyzed using DIC are marked by circles and indicated with letters A-E, with corresponding strain fields in columns A-E of \ref{fig:result:strain_interp_img}.}
+		\includegraphics[width=0.80\linewidth]{parameter_comparison.png}
+		\caption{Comparison of different parameter settings for the DIC. A local, incremental DIC is used with image interpolation. In columns one, two, and three, a skip of 8, 12, and 16 pixels between each correlation window is used, effectively reducing the resolution by the same amount in each direction. The window sizes in the rows are 13, 25, 49 or 73 pixels. }
+		\label{fig:parameter_comparison}
+	\end{figure}
+	
+	\subsection{Exploring parameters}
+	Figure \ref{fig:parameter_comparison} shows the incremental strain at key frame B for a number of different combinations of the skip distance and the window size. In the first row, corresponding to a window size of 13 pixels, the strain data is clearly very noisy. This is due to low confidence in the DIC analysis. As the skip distance increases, the noise seems to decrease, although it remains substantial. We do, however, see some structures in the strain, i.e. a localization around the notches. As the window size increases to 25 and 49 pixels the noise dramatically drops, and the strain field structure remains clearest near the notches. 
+	
+	The location of the strain localization appears to remain constant as the window size increases, but the boundary between the specimen and the air is blurred by the large window size. We also see that the strain localization blurs out. For a window size of 25 pixels and a skip distance of 8 pixels, we see some checkerboarding in the strain. This is caused by overlap between the search windows at consecutive points, which introduces a bias in the correlation. Ultimately, this results in a poor approximation of the gradient in the spatial displacement. As the skip distance increases to 16 pixels, this phenomenon is clearly reduced, at the cost of a lower resolution.
+	
+	\subsection{Comparing incremental strain and load curve}
+	The incremental principal strains and correlation are shown in Figure \ref{fig:result:strain_interp_img}, where the skip distance and window size were set to 8 and 25, respectively. In frame A, the incremental strain field appears quite homogeneous (at this scale) although there seems to be some concentration near the notch center. The estimated strains are also relatively large near the boundary. Because the displacement is effectively zero outside the sample, this causes a jump when using the central difference scheme. To address this, we could detect the edge and use backward-difference formulas; see \cite{iserles2009first}. The principal-angle field appears to consist mostly of numerical noise.
+	
+	At the peak load (frame B), we see a clear concentration in the first principal strain and a decrease in the second principal strain near the middle of the sample, particularly near the left notch. We can also see a pattern emerging in the principal direction. There is also an apparent discontinuity in the center. This is likely due to symmetry. 
+	
+	After the peak load (frame C), the strain concentrates in two bands near the center. Note also that the correlation is a bit worse around this region. This is likely due to a change of color of the sample, caused by the large strain. We also observe a loss of correlation around the right notch, caused by a change in color due to reflection from the light source. The boundaries of these discolored regions are distinct features, and the algorithm consequently reports high correlation there.
+	
+	As deformation continues, these high-strain regions move upward through the sample, and at the same time the mid-region necks in the out-of-plane direction. This means that there is significant deformation out-of-plane, which we are unable to capture. At this point, DIC misrepresents the deformation in this region, so the strain measurements cannot be trusted. We also note that the correlation continues to be low at the strain bands. Some pixels are even removed in the masking process due to the low confidence in the DIC.
+	
+	In frame E, we see similar trends as in the previous frame, except the bottom part of the sample is now outside the frame. We also note that there seems to be a strain concentration around the right notch. Unfortunately, since the correlation is lower around this region, it is difficult to determine whether this is the start of a crack or just noise due to, for instance, reflections of the lamp in the sample.
+	
+	It would also be useful to examine the strain magnitudes and estimate the stress under plane-stress and linear-elastic assumptions. These analyses have not been performed because of time constraints and concerns about the validity of the assumptions. Also, analyzing the total strains and their principle components and directions would make more sense than the incremental strains.
+	
+	\subsection{Estimating displacement rate}
+	Finally, to estimate the displacement rate for comparison with the rig, we perform a global DIC for a few points along the top and bottom of the sample. The sum in displacement between the top and bottom of the sample is shown in the top of Figure \ref{fig:result:measured_rate}, the estimated rate (again computed using central differences) for each of these points and the displacement rate of the rig is shown in the bottom of Figure \ref{fig:result:measured_rate}. The estimated rate, based on the DIC, shows very good agreement with the rate of the rig, for $T=50s$ and above. Note that the region of poor agreement does not coincide with the load peak. I'm actually not sure what the reason for this discrepancy could be, maybe the rig is not able to produce the requested rate of $2\,\text{mm/minute}$ at this time.
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.80\linewidth]{force_disp.png}
+		\caption{The figure shows the force measured by the load cell over time. Key frames analyzed using DIC are marked by circles and labeled A--E. The corresponding strain fields are shown in columns A--E of Figure \ref{fig:result:strain_interp_img}.}
 		\label{fig:result:force_disp}
 	\end{figure}
 	
 	
 	\begin{figure}
 		\centering
-		\includegraphics[width=\linewidth]{displacement_rate.png}
-		\caption{The figure shows the measured instantaneous speed for the bottom half of the sample in micrometers per second, over time. Note that the displacement rate of the machine is fixed to $2\, \text{mm}/\text{minute}$, and is approximately 3 times higher than the measured rate.}
+		\includegraphics[width=0.80\linewidth]{virtual_strain_gauge.png}
+		\caption{The figure shows the result from a virtual strain gauge measurement, in the top plot the displacement between points in the top and bottom of the sample, and the bottom plot shows the displacement rate. Note that the displacement rate of the rig is fixed to $2\, \text{mm}/\text{minute} \approx 33 \mu m/s $.}
 		\label{fig:result:measured_rate}
 	\end{figure}
 	
@@ -227,13 +223,17 @@
 	\onecolumn
 	\begin{figure}
 		\centering
-		\includegraphics[width=\linewidth]{int_img_grid.png}
-		\caption{Top two rows show the two principle strains. The third row shows the principle angle and the bottom row shows the loss (in radian). The background is filtered using a mask, based on a K-means clustering (k = 2) of the loss field.}
+		\includegraphics[width=0.80\linewidth]{int_img_grid.png}
+		\caption{The top two rows show the two principal strains. The third row shows the principal angle and the bottom row shows the correlation coefficient. The background is filtered using a mask, based on a K-means clustering (k = 2) of the correlation field.}
 		\label{fig:result:strain_interp_img}
 	\end{figure}
 	\twocolumn
 	
 	\section{Conclusions}
+	In this experiment, we performed DIC on a polycarbonate sample and compared the incremental strain fields with the measured global force-time data. The strain fields provide insight into how the sample deforms during loading, which cannot be obtained from force data alone, and suggest possible failure modes. However, the current analysis is limited by the use of a single camera. We observe significant out-of-plane effects, which are not properly captured by planar DIC. Furthermore, the estimated displacement agrees well with the rate of the machine for the majority of the test, but there is some discrepancy in the beginning, possibly due to problems in the machine.
+	
+	\section*{Postscript}
+	Could not attach .zip archive on Canvas and the code is split into too many functions to feasibly be able to attach as an appendix. It will be given out on request.
 	
 	\bibliographystyle{unsrtnat}
 	\bibliography{refs.bib}
@@ -242,8 +242,10 @@
 	\clearpage
 	\appendix
 	\onecolumn
+	\pagestyle{empty}
 	\section{Uniaxial Tensile Test of Polycarbonate Sample} \label{app:report1}
 	\includepdf[pages=-, pagecommand={}]{../../experiment1/manuscripts/main_simple.pdf}
-	\twocolumn
 	
 \end{document}
+
+

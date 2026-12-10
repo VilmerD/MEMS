@@ -7,6 +7,7 @@ lossmin_rad = pi/4;
 
 resize = 0;
 GetDICFileInfo;
+window = window_small;
 
 form = "int_img";
 params = "parametersE";
@@ -47,21 +48,10 @@ for i = 1:numel(key_frames_id)
     end
     
     fields = {'e1', 'e2', 'th', 'loss', 'img'};
-    fields_names = {"$\Delta \epsilon_{1}$ [\%]", "$\Delta \epsilon_{2}$ [\%]", "$\varphi [rad]$", "$loss$ [rad]", "image"};
+    fields_names = {"$\Delta \epsilon_{1}$ [\%]", "$\Delta \epsilon_{2}$ [\%]", "$\varphi [rad]$", "$correlation$ [rad]", "image"};
     
     if (domask)
-        size_img = size(S.exx);
-
-        [id, c] = kmeans([S.loss(:)], nclusters);
-        
-        ID = reshape(id, size_img);
-
-        rvoid = round(size_img(1)/2);
-        cvoid = 1;
-
-        % We know that the middle of column 1 is just void so use
-        % it as reference
-        mask = (ID == ID(rvoid, cvoid));
+        mask = MaskDIC(S, nclusters);
     end
 
     for k = 1:numel(fields)
@@ -136,6 +126,7 @@ end
 % Save figure
 % Fix aspect
 % I want the width to be 20 cm, so the height must be 20cm * (rows*imgW/cols*imgH) to match
+size_img = size(mask);
 width = 20;
 height = 20 * ((5 * size_img(1)) / ((nframes) * size_img(2)));
 

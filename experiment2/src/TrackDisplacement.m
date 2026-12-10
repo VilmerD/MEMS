@@ -1,4 +1,4 @@
-%% I need to do some analysis of the displacement? 
+%% I need to do some analysis of the displacement?
 % Measurements are in mm and seconds
 clearvars;
 load("data/pixel_info.mat");
@@ -81,21 +81,25 @@ for frame = 2:length(filenames)
     mmask = mmask + mask;
 end
 
-tt = (1:nfiles-1);
-
 uy_flat = reshape(uy, nfiles-1, numel(data.data.ux));
 ux_flat = reshape(ux, nfiles-1, numel(data.data.ux));
 
+dt = 3;
+binning = 2;
+tt = (1:nfiles-1) * dt;
+yplot = uy_flat * 1e6 / dt * binning;
+
+
 fig = figure("Theme", "light");
-h = plot(tt, (uy_flat * 1e6) / 3, 'k', 'linestyle', 'none', 'marker', '.', 'HandleVisibility', 'off');
+h = plot(tt, yplot, 'k', 'linestyle', 'none', 'marker', '.', 'HandleVisibility', 'off');
 axis tight
 ylim([0, 80]);
 hold on
 
-plot(tt(1), (uy_flat(1) * 1e6) / 3, 'k', 'linestyle', 'none', 'marker', '.', "Displayname", "measured rates")
+plot(tt(1), yplot(1), 'k', 'linestyle', 'none', 'marker', '.', "Displayname", "measured rates")
 
-% Expected displacement between frames is 2mm/60seconds * 3seconds
-expected_uy = displacement_rate_mpers * 1e6;
+% Expected displacement between frames is 2mm/60seconds
+expected_uy = displacement_rate_mpers * 1e6; % The two is from the binning
 
 plot(tt, ones(1, numel(tt))*expected_uy, 'r--', 'LineWidth', 2, "Displayname", "expected rate");
 

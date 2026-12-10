@@ -4,3 +4,4 @@
 *.log
 /lectures
 .DS_Store
+*.zip

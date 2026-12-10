@@ -69,17 +69,45 @@ for params = allParams
     ProcessParameters(filenames, key_frames_id, window_small, pixel, resize, params{1}, "none", subpixel);
 end
 
+%% Sweep parameters
+%% DO DIC with image interpolation
+% Select convolution parameters
+baseNames = ["parametersC", "parametersD", "parametersE", "parametersF"];
+lsVals = [6, 12, 24, 36];
+lgVals = lsVals + 12;
+skipVals = [8, 12, 16];
+
+allParams = cell(1, numel(baseNames) * numel(skipVals));
+idx = 1;
+
+subpixel.mode = "interpolate_image";
+subpixel.params = "disp";
+subpixel.order = 4;
+
+frames = [24];
+for s = skipVals
+    for k = 1:numel(baseNames)
+        params.LS = lsVals(k);
+        params.LG = lgVals(k);
+        params.skip = s;
+
+        outform = sprintf("%s_skip%i", subpixel.mode, params.skip);
+        ProcessParameters(filenames, frames, window_small, pixel, resize, baseNames{k}, outform, params, subpixel);
+    end
+end
+
+
 %% 
 
-function data = ProcessParameters(filenames, frames, window, pixel, resize, DICParams, outform, subpixel)
+function data = ProcessParameters(filenames, frames, window, pixel, resize, outdir, outform, DICParams, subpixel)
 for frame = frames
-    fprintf("Processing frame %i, %s\n", frame, outform);
+    fprintf("Processing frame %i, %s, %s\n", frame, outdir, outform);
     PrevImage = ReadDICFile(filenames{frame-1}, resize);
     CurrImage = ReadDICFile(filenames{frame}, resize);
 
     % Perform dic
-    data = DIC(PrevImage, CurrImage, window, pixel, DICParams.LS, DICParams.LG, DICParams.skip, subpixel, 0);
-    filename = fullfile("data", DICParams.name, sprintf("%s_%i.mat", outform, frame));
+    data = DIC(PrevImage, CurrImage, window, pixel, DICParams.LS, DICParams.LG, DICParams.skip, subpixel, 1);
+    filename = fullfile("data", outdir, sprintf("%s_frame%i.mat", outform, frame));
     save(filename, "DICParams", "data", "subpixel", "window");
 end
 end
