@@ -1,0 +1,234 @@
+
+% Self-contained local starter inspired by the NTNU Laboratory Report in Physics
+% template by Vebjorn S. Forde (CC BY 4.0):
+% https://www.overleaf.com/latex/templates/ntnu-laboratory-report-in-physics/zrkxstqtpdpv
+% This is a simplified adaptation, not the original multi-file project.
+% Compile with pdfLaTeX in TeXstudio. Replace the example text and metadata.
+
+\documentclass[5p,a4paper]{elsarticle}
+
+\usepackage{pdfpages}
+
+% Common TeX Live packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{margin=25mm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers]{natbib}
+
+
+% ---------- Report details: edit these ----------
+\newcommand{\reporttitle}{Image analysis of ductile steel sample}
+\newcommand{\course}{Modern Experimental Mechanics}
+\newcommand{\studentname}{Vilmer Dahlberg}
+\newcommand{\studentid}{}
+\newcommand{\labdate}{2026/12/2}
+\newcommand{\submissiondate}{\today}
+\newcommand{\institution}{Department of Construction Sciences,  Lund University}
+
+%----------------------------------------------------------
+% Math macros
+%----------------------------------------------------------
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{tensor}
+\usepackage{upgreek}
+\usepackage{sansmath}
+\usepackage{xspace}
+\usepackage{array}
+\usepackage{mathtools}
+\usepackage{mathrsfs}%
+
+\newcommand{\bm}[1]{\text{\boldmath{$#1$}}}
+
+\graphicspath{{../results/}, {../figures/}}
+
+\begin{document}
+	
+	\begin{frontmatter}
+		
+		\title{\reporttitle}
+		\author{\studentname}
+		\address{\course\\\institution}
+		
+		\begin{abstract}
+
+		\end{abstract}
+		
+		\begin{keyword}
+			Tomography \sep steel \sep tensile testing
+		\end{keyword}
+		
+	\end{frontmatter}
+	
+	\section{Introduction}
+
+	
+	\section{Method}
+	This experiment is concerned with the X-ray tomography of a ductile cast iron (DCI) SiMo51 specimen, an approximately 1.4 mm diameter mini tensile-test sample that has already undergone tensile loading during an in-situ X-ray tomography and 3DXRD experiment. Its microstructure consists of a ferrite matrix with graphite spheroids and carbides. The aim is to image and interpret the material’s microstructure and deformation-related features.
+	
+	The prescribed acquisition uses a Zeiss Xradia Versa 730 laboratory X-ray microscope. The sample is mounted securely, aligning its centre at $0^\circ$ and $90^\circ$ using the webcam, and selecting optics to suit the desired voxel size and field of view. The standard starting settings are 140 kV, 21 W, air filter, 0.6 s exposure, and binning 4. Radiographs and reference images are used to check transmission and image intensity. The voltage is adjusted to reach 20–35\% transmission, setting exposure to at least 0.6 s so image intensities exceed 5000, and the projection count was chosen using the rule \((\pi/2)\times\) the number of detector pixels across the image. With binning 4, 512 pixels are used for this calculation.
+	
+	For post-processing, the radiography data are opened in Scout \& Scan reconstruction software. The centre of rotation is checked by reconstructing slices with different offsets. A line intensity profile across a slice is used to assess cupping from beam hardening; if present, correction strength is adjusted to flatten the profile. The volume is then reconstructed, viewed in Dragonfly, and exported as TIFF slice images for later analysis.
+	
+	%The handout also explains that beam hardening can cause cupping or dark bands and that ring artifacts can arise from detector defects or dirt. It notes that the Zeiss system mitigates ring artifacts using dynamic ring removal. This summarizes the prescribed workflow; it does not establish which steps were completed or what settings were ultimately used.
+	
+	\section{Results and Discussion}
+	% • You should include visualisations in 2D and 3D of the tomography data that show the key features of the material (perhaps annotate the images).
+		
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{initial_annotated.png}
+		\caption{Slices of raw data after post-processing. Dashed lines show position of other slices. Note that there is a clear change of color at the very top and bottom, which is assumed to come from the source not being a point (what's this called again?)}
+		\label{fig:results:slices_raw}
+	\end{figure}
+	
+	
+	First, the raw data is loaded into MATLAB, and some slices are plotted, shown in Figure \ref{fig:results:slices_raw}. The first thing to note is that there are clear spherical inclusions (light blue), a matrix (yellow). Not quite as clear one can spot a third, bright yellow, phase which has less structure. We can also quite clearly see the effects of using a lab source, i.e. there is some discrepancy in color in the very top and bottom of the sample. Figure \ref{fig:results:mean_over_xy} shows the mean intensity over slices in the xy-plane. Here the aberration is quite clear. Based on this figure the data is cropped, from pixel 90 to 420\footnote{nice}. This step is important for segmentation, which relies on clear separation from the intensities.
+	
+	Some observations can be made before moving on to segmentation. Firstly, the graphite nodules seem to be mostly spherically shaped. Looking at the xy-slice, there seems to be no preferential direction. However, looking at the xz and yz slices, they seem slightly elongated. I suspect that the nodules are all initially spherical, but are stretched due to the tensile loading.
+	
+	Three regions of interest, A, B and C are annotated. Region A looks to be a graphite nodule which has failed due to shear. It looks very different to region C which seems to be cracks in the iron matrix. Region B seems to be multiple nodules which were initially very close, and have all failed. Looking at the xy-slice we can see the initiation of cracks in the iron matrix at the interface between the failed nodules and the matrix. Interestingly, the cracks are most prominent in the xy-plane, suggesting mode I failure. 
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{mean_over_height.png}
+		\caption{Mean intensity over slices parallel to the xy-plane. At around 100 and 420 pixels there is a clear drop in intensity.}
+		\label{fig:results:mean_over_xy}
+	\end{figure}
+
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{data_sliced.png}
+		\caption{Cropped data.}
+		\label{fig:results:sliced_cropped}
+	\end{figure}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{histogram_segmentation.png}
+		\caption{Histogram of the relative intensities. The threshold values between phases are shown as vertical lines.}
+		\label{fig:results:histogram_segmentation}
+	\end{figure}
+ 
+ 	To segment the different phases, a histogram of the intensities is made, shown in Figure \ref{fig:results:histogram_segmentation}. Here, we can clearly see one peak around $0.35$ relative intensity, which should be the graphite (phase 1). We can also see a clear peak around $0.70$ relative intensity, which being in the middle of the spectrum should be the iron matrix (phase 2), and the rest, i.e. above $0.70$, should be the molybdenum (phase 3). Some notes can be made. Firstly, there is no clear peak corresponding to phase 3, as opposed to phase 1 and phase 2. In fact, there even is a slight "bump" in intensities to the left of the main peak of phase 1. I'm not quite sure what this comes from. If I divide phase 1 further i unfortunately get some of the pixels inside the graphite labeled as this phase, which ruins the segmentation.
+ 	
+ 	
+
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{segmentations.png}
+		\caption{Segmentation of the image based on  }
+		\label{fig:results:segmentation}
+	\end{figure}
+
+	\begin{table}
+		\caption{Lower and upper bounds used for segmenting the different phases. }
+		\begin{tabular}{l|cc}
+			Phase 		& lower bound 	& upper bound  	\\
+			\hline
+			Graphite  	& 0.20			& 0.55			\\
+			Iron		& 0.55			& 0.78			\\
+			Molybdenum	& 0.78			& 1.00			\\
+		\end{tabular}
+		\label{tab:results:bounds}
+	\end{table}
+
+	Based on the histogram, each phase is given lower and upper bounds, shown in Table \ref{tab:results:bounds}. This enables the creation of masks shown in Figure \ref{fig:results:segmentation}. The 
+
+
+
+
+%	1. Choose representative data
+%	- Select slices and a volume region that clearly show the material’s key features.
+
+%	2. Make 2D visualisations
+%	- Display representative cross-sections from different positions or orientations.
+%	- Adjust contrast and brightness so the relevant features are visible.
+%	- Add annotations for features such as graphite spheroids, ferrite matrix, carbides, or deformation-related structures where identifiable.
+
+%	3. Make a 3D visualisation
+%	- Render the volume or segmented phases in 3D.
+%	- Choose a view that makes the sample shape and internal features easy to understand.
+%	- Use distinct colours and a legend if multiple phases are shown.
+
+%	4. Add labels and scale information
+%	- Include scale bars or voxel dimensions, axis labels, and orientation where available.
+%	- Label annotations clearly without obscuring important detail.
+
+%	5. Prepare the figures
+%	- Export images at a resolution suitable for the report.
+%	- Give each figure a caption explaining what is shown, the viewing plane or rendering method, and any processing applied.
+
+%	6. Check and describe limitations
+%	- Confirm that annotations match features visible in the data.
+%	- Note relevant limits such as image resolution, artifacts, uncertain phase identification, or cropped regions.
+	
+	
+	% • You should try to segment the different phases (and show results of this) and do measurements on at least one phase (the graphite, for example), perhaps more, and present the results of these (and describe how you got them) in the terms of, for example, averages and standard deviations of the distributions, and graphs.
+	
+%	Identify the phases
+%	- Review the tomography slices and identify the visible material phases, such as the ferrite matrix, graphite spheroids, and carbides.
+%	- Choose which phases you can reliably distinguish in the images.
+%	
+%	Prepare the image data
+%	- Load the reconstructed slices or volume into your analysis software.
+%	- Select a representative region of interest and check that image quality and contrast are adequate for segmentation.
+%	
+%	Segment the phases
+%	- Create a separate label or mask for each phase you can distinguish.
+%	- Start with graphite if it is the clearest phase. Refine the segmentation to avoid including pores, artifacts, or other phases.
+%	- Save the masks and document the criteria or settings used.
+%	
+%	Show the segmentation results
+%	- Include representative original slices with the segmented phases overlaid or shown side by side.
+%	- Add a 3D rendering if available.
+%	- Use a clear legend and state which phases were segmented.
+%	
+%	Choose a phase to measure
+%	- Graphite is a reasonable starting point if its boundaries are distinguishable.
+%	- Decide which measurements are meaningful for that phase, such as particle count, equivalent diameter, volume, or shape descriptors.
+%	
+%	Measure and summarize
+%	- Extract the chosen measurements from the segmented objects.
+%	- Report the number of objects and summarize each distribution using its mean and standard deviation. Add units and explain whether values are per particle or for the whole region.
+%	
+%	Make graphs
+%	- Plot distributions such as a histogram of graphite particle sizes.
+%	- Label axes, units, sample size, and any filtering or exclusion criteria.
+%	
+%	Describe the analysis method
+%	- Explain how you selected the region, segmented the phase, separated touching objects if applicable, and calculated measurements and summary statistics.
+%	- State software and settings you actually used, so another person could follow the analysis.
+%	
+%	Interpret the results
+%	- Briefly describe what the segmentation and measurements show, including limitations such as resolution, artifacts, partial particles at volume boundaries, or uncertain phase identification.
+	
+	\section{Conclusions}
+
+	\section*{Postscript}
+
+	
+	\bibliographystyle{unsrtnat}
+	\bibliography{refs.bib}
+	
+	
+	\clearpage
+	\appendix
+	\onecolumn
+	\pagestyle{empty}
+	\section{Uniaxial Tensile Test of Polycarbonate Sample} \label{app:report1}
+	\includepdf[pages=-, pagecommand={}]{../../experiment1/manuscripts/main_simple.pdf}
+	
+\end{document}
+
+
