@@ -2,47 +2,50 @@ This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: unsrtnat.bst
-I found no \citation commands---while reading file main.aux
 Database file #1: refs.bib
-You've used 0 entries,
+Warning--empty year in nist_graphite_attenuation
+Warning--empty year in nist_iron_attenuation
+Warning--empty year in nist_molybdenum_attenuation
+Warning--empty year in nist_silicon_attenuation
+You've used 5 entries,
             2481 wiz_defined-function locations,
-            551 strings with 4420 characters,
-and the built_in function-call counts, 34 in all, are:
-= -- 0
-> -- 0
-< -- 0
-+ -- 0
-- -- 0
-* -- 2
-:= -- 11
-add.period$ -- 0
-call.type$ -- 0
-change.case$ -- 0
-chr.to.int$ -- 0
-cite$ -- 0
-duplicate$ -- 0
-empty$ -- 1
-format.name$ -- 0
-if$ -- 1
-int.to.chr$ -- 1
-int.to.str$ -- 1
-missing$ -- 0
-newline$ -- 8
-num.names$ -- 0
-pop$ -- 0
+            572 strings with 5218 characters,
+and the built_in function-call counts, 1389 in all, are:
+= -- 119
+> -- 36
+< -- 5
++ -- 23
+- -- 10
+* -- 65
+:= -- 218
+add.period$ -- 19
+call.type$ -- 5
+change.case$ -- 10
+chr.to.int$ -- 2
+cite$ -- 9
+duplicate$ -- 77
+empty$ -- 155
+format.name$ -- 15
+if$ -- 300
+int.to.chr$ -- 4
+int.to.str$ -- 6
+missing$ -- 1
+newline$ -- 37
+num.names$ -- 16
+pop$ -- 66
 preamble$ -- 1
-purify$ -- 0
+purify$ -- 5
 quote$ -- 0
-skip$ -- 1
+skip$ -- 38
 stack$ -- 0
-substring$ -- 0
-swap$ -- 0
+substring$ -- 10
+swap$ -- 14
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 0
-warning$ -- 0
-while$ -- 0
+type$ -- 32
+warning$ -- 4
+while$ -- 10
 width$ -- 0
-write$ -- 7
-(There was 1 error message)
+write$ -- 77
+(There were 4 warnings)

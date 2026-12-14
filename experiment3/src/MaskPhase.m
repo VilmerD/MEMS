@@ -1,3 +1,3 @@
 function mask = MaskPhase(data, phase)
-mask = (data > phase.min) .* (data < phase.max);
+mask = uint8((data > phase.min) .* (data < phase.max));
 end

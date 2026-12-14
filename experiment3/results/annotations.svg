@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="449.92001"
+   height="158.72"
+   viewBox="0 0 449.92001 158.72"
+   sodipodi:docname="annotations.svg"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   inkscape:export-filename="initial_annotated.png"
+   inkscape:export-xdpi="300"
+   inkscape:export-ydpi="300"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <rect
+       x="12.985367"
+       y="0"
+       width="50.186689"
+       height="44.220439"
+       id="rect4" />
+    <marker
+       style="overflow:visible"
+       id="Triangle"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135" />
+    </marker>
+    <marker
+       style="overflow:visible"
+       id="Triangle-0"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Triangle arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         transform="scale(0.5)"
+         style="fill:context-stroke;fill-rule:evenodd;stroke:context-stroke;stroke-width:1pt"
+         d="M 5.77,0 -2.88,5 V -5 Z"
+         id="path135-5" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.7982752"
+     inkscape:cx="228.53364"
+     inkscape:cy="108.28099"
+     inkscape:window-width="1920"
+     inkscape:window-height="1011"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <image
+     width="449.92001"
+     height="158.72"
+     preserveAspectRatio="none"
+     xlink:href="initial_image.png"
+     id="image1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.5;stroke-linecap:square;stroke-linejoin:bevel;stroke-dashoffset:0.35;paint-order:markers stroke fill"
+       x="48.888165"
+       y="40.687397"
+       id="text1"><tspan
+         sodipodi:role="line"
+         x="48.888165"
+         y="40.687397"
+         id="tspan10">A</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.5;stroke-linecap:square;stroke-linejoin:bevel;stroke-dashoffset:0.35;paint-order:markers stroke fill"
+       x="229.38899"
+       y="40.246944"
+       id="text1-9-0"><tspan
+         sodipodi:role="line"
+         x="229.38899"
+         y="40.246944"
+         id="tspan7-2">A </tspan><tspan
+         sodipodi:role="line"
+         x="229.38899"
+         y="48.58028"
+         id="tspan5-7" /></text>
+    <path
+       style="fill:#fe2707;fill-opacity:1;stroke:#fe2707;stroke-width:0.500001;stroke-linecap:square;stroke-linejoin:bevel;stroke-dashoffset:0.35;stroke-opacity:1;marker-end:url(#Triangle);paint-order:markers stroke fill"
+       d="m 50.427569,43.795732 8.698675,11.935309"
+       id="path2" />
+    <path
+       style="fill:#fe2707;fill-opacity:1;stroke:#fe2707;stroke-width:0.499999;stroke-linecap:square;stroke-linejoin:bevel;stroke-dashoffset:0.35;stroke-opacity:1;marker-end:url(#Triangle-0);paint-order:markers stroke fill"
+       d="M 226.28355,40.458651 205.91021,54.879996"
+       id="path2-4" />
+    <text
+       xml:space="preserve"
+       id="text4"
+       style="fill:#fe2707;font-size:6.66666667px;-inkscape-font-specification:'Nimbus Sans, Normal';font-family:'Nimbus Sans';text-align:center;stroke-linejoin:bevel;stroke-linecap:square;paint-order:markers stroke fill;stroke:#fe2707;stroke-dashoffset:0.34999998;stroke-width:0.5;writing-mode:lr-tb;text-orientation:auto;direction:ltr;font-weight:normal;font-style:normal;font-stretch:normal;font-variant:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill-opacity:1;stroke-opacity:1;white-space:pre;shape-inside:url(#rect4)" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#fe2707;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path8"
+       cx="188.17331"
+       cy="63.172054"
+       rx="14.746206"
+       ry="11.529312" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#fe2707;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path8-1"
+       cx="72.534866"
+       cy="61.807156"
+       rx="8.4142523"
+       ry="7.4236817" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#fe2707;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path8-1-0"
+       cx="108.15289"
+       cy="46.632736"
+       rx="9.1723337"
+       ry="7.4236817" />
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#fe2707;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path8-1-0-4"
+       cx="271.32233"
+       cy="48.573681"
+       rx="9.1723337"
+       ry="7.4236817" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       x="181.77637"
+       y="51.492741"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         x="181.77637"
+         y="51.492741">B</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       x="77.804214"
+       y="53.922745"
+       id="text9-4"><tspan
+         sodipodi:role="line"
+         id="tspan9-9"
+         x="77.804214"
+         y="53.922745">B</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       x="108.69666"
+       y="36.860004"
+       id="text9-4-0"><tspan
+         sodipodi:role="line"
+         id="tspan9-9-2"
+         x="108.69666"
+         y="36.860004">C</tspan><tspan
+         sodipodi:role="line"
+         x="108.69666"
+         y="45.19334"
+         id="tspan11" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       x="268.08667"
+       y="39.939999"
+       id="text9-4-0-6"><tspan
+         sodipodi:role="line"
+         id="tspan9-9-2-2"
+         x="268.08667"
+         y="39.939999">C</tspan><tspan
+         sodipodi:role="line"
+         x="268.08667"
+         y="48.273335"
+         id="tspan11-5" /></text>
+    <ellipse
+       style="fill:none;fill-opacity:1;stroke:#fe2707;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       id="path8-7"
+       cx="343.16788"
+       cy="70.400597"
+       rx="10.68298"
+       ry="8.1074924" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.66667px;font-family:'Nimbus Sans';-inkscape-font-specification:'Nimbus Sans, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;text-align:center;writing-mode:lr-tb;direction:ltr;text-anchor:middle;fill:#fe2707;fill-opacity:1;stroke:none;stroke-width:0.3;stroke-linecap:square;stroke-linejoin:bevel;stroke-dasharray:none;stroke-dashoffset:0.35;stroke-opacity:1;paint-order:markers stroke fill"
+       x="335.25989"
+       y="60.765827"
+       id="text9-2"><tspan
+         sodipodi:role="line"
+         id="tspan9-8"
+         x="335.25989"
+         y="60.765827">B</tspan></text>
+  </g>
+</svg>

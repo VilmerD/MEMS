@@ -14,6 +14,9 @@ for i = imstart:imend
     data(:, :, i-imstart+1) = ReadTomographFile(filename);
 end
 
+% Define some parameters
+pixel_size = 2.8075e-6;
+
 % Create an initial mask
 datamin = 1e-2;
 mask = uint8(data > datamin);
@@ -84,6 +87,7 @@ data_sliced = data(:, :, zmin:zmax);
 mask_sliced = mask(:, :, zmin:zmax);
 
 data_sliced(mask_sliced == 0) = 0;
+clear data mask
 
 %% View phases
 clear sl1 sl2 sl3
@@ -103,8 +107,6 @@ filename = fullfile(outdir, "data_sliced.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 %% Manually finding peak widths
-clear phase4 phase4_mask
-
 phase1.min = 0.20;
 phase1.max = 0.55;
 phase1_mask = MaskPhase(data_sliced, phase1);
@@ -171,7 +173,6 @@ filename = fullfile(outdir, "histogram_segmentation.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 %% View individual phases
-clear sl1 sl2 sl3
 pl_data = phase1_mask;
 
 PlotSlices(figure(5), pl_data, sl1_x_sliced, sl2_y_sliced, sl3_z_sliced);
@@ -179,7 +180,6 @@ set(gcf, "Units", "centimeters");
 set(gcf, "Position", [0, 0, figsize]);
 
 %% View phases
-clear sl1 sl2 sl3
 pl_data = data_sliced*0;
 pl_data(phase1_mask == 1) = 1;
 pl_data(phase2_mask == 1) = 2;
@@ -203,8 +203,7 @@ caxis([0 3]);
 
 cb = colorbar("eastoutside");
 cb.Ticks = 1:3;
-cb.Label.String = "Phase";
-cb.TickLabels = ["1", "2", "3"];
+cb.TickLabels = ["C", "Fe", "Mo"];
 
 filename = fullfile(outdir, "segmentations.png");
 exportgraphics(gcf, filename, "Resolution", 300);
@@ -220,12 +219,15 @@ phase1_labels = labelmatrix(phase1_conn);
 
 phase1_stats = regionprops3(phase1_labels, ...
     'Volume', 'VoxelList', 'EigenVectors', 'Centroid');
+
+clear phase1_clean phase1_conn
 %% Plot big chunk
 volumes = [phase1_stats.Volume];
 [idx_chunk, ~] = find(max(volumes) == volumes, 1, 'first');
 
 mask_chunk = phase1_labels * 0;
 mask_chunk(phase1_labels == idx_chunk) = 1;
+mask_chunk = uint8(mask_chunk);
 PlotSlices(figure(7), mask_chunk, sl1_x_sliced, sl2_y_sliced, sl3_z_sliced);
 set(gcf, "Units", "centimeters");
 set(gcf, "Position", [0, 0, figsize]);
@@ -234,31 +236,35 @@ filename = fullfile(outdir, "chunk_segmented.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 %% Remove chunk and small pixels
-vmax = 1e4;
-vmin = 1e2;
+vmax = 1e5;
+vmin = 27;
 [idxmax, v] = find(volumes > vmax);
 [idxmin, v] = find(volumes < vmin);
 idx_outside = [idxmax(:); idxmin(:)];
 
 phase1_stats_clean = phase1_stats;
 phase1_stats_clean(idx_outside, :) = [];
+volumes_clean = phase1_stats_clean.Volume * pixel_size^3 * 1e15;
 
 % Plot volumes
 figure(8);
 theme(gcf, "light");
 clf(gcf);
-histogram(phase1_stats_clean.Volume, 1e2);
+histogram(volumes_clean, 2e2, "EdgeAlpha", 0.8);
 yscale("log");
+ylim([0.5, 1e3]);
+xscale("log");
+xlim([0, 2e3]);
+xticks([0, 10, 100, 300, 1500]);
 
 title("Filtered Grains")
-xlabel("Volume [pixels]")
+xlabel("Volume [fm${}^3$]", 'Interpreter', 'latex')
 ylabel("Count");
 
-axis tight
 set(gcf, "Units", "centimeters");
 set(gcf, "Position", [0, 0, figsize]);
 
-filename = fullfile(outdir, "volumes_filtered.png");
+filename = fullfile(outdir, "histogram_grains_volume.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 
@@ -277,14 +283,14 @@ figure(9);
 theme(gcf, "light");
 clf(gcf);
 set(gcf, "Units", "centimeters");
-set(gcf, "Position", [0, 0, figsize]);
+set(gcf, "Position", [0, 0, 20, 6]);
 
 
 xComp = orientations(:,1);
 yComp = orientations(:,2);
 zComp = orientations(:,3);
 
-edges = linspace(-1, 1, 40);
+edges = linspace(-1, 1, 41);
 
 histogram(xComp, edges, Normalization="probability", ...
     DisplayStyle="stairs", LineWidth=1.5, ...
@@ -303,14 +309,13 @@ legend("Location","best");
 title("Components of first eigenvector")
 grid on
 
-filename = fullfile(outdir, "histogram_eigenvector.png");
+filename = fullfile(outdir, "histogram_grains_eigenvectors.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 %% Make visualization of some of the extreme cases
 
 [ihorz, ~] = find(abs(zComp) < 1e-2, 5, 'first');
 [ivert, ~] = find(zComp > 0.99, 5, "first");
-
 
 
 figure(10);
@@ -330,113 +335,100 @@ PlotGrain(t, spherei);
 filename = fullfile(outdir, "grains_comparison.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
-function PlotGrain(t, sphere)
-voxels = sphere.VoxelList{1};
-center = sphere.Centroid;
-orientations = sphere.EigenVectors{:};
-orientation = orientations(:, 1);
+%% Make volume view of the chunk
+close all;
+volumeViewer(mask_chunk);
 
-cube_opacity = 0.06;
+%% Make volume view of the chunk
+% Mask the big chunk and small chunks
+[bigVolume, bigStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmax);
+[smallVolume, smallStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmin);
 
-linewidth = 2;
-markersize = 5;
-color = "r";
+fig = figure(11);
+theme(fig, "light");
+clf(fig);
+set(fig, "Units", "centimeters");
+set(fig, "Position", [0, 0, figsize]);
 
-% ====================================================================
-% xy
-% ====================================================================
-axcurr = nexttile;
-plotVoxelCubes(axcurr, voxels, [0.2 0.4 0.8], cube_opacity);
-view(axcurr, 2);
-title(axcurr, "XY view")
-hold(axcurr, "on")
+ax = axes(fig);
+hold(ax, "on");
 
-dir = orientation(:) / norm(orientation);
-span = max(max(voxels, [], 1) - min(voxels, [], 1));
-p0 = center(:).' - 0.5 * span * dir.';
-p1 = center(:).' + 0.5 * span * dir.';
+fv = isosurface(bigVolume, 0.5);
+p = patch(ax, fv);
+p.FaceColor = [0.2 0.6 0.9];
+p.EdgeColor = "none";
+p.FaceAlpha = 1.0;
 
-plot3(axcurr, [p0(1) p1(1)], [p0(2) p1(2)], [p0(3) p1(3)], ...
-    "Color", color, "LineStyle", "-", "LineWidth", linewidth);
-plot3(axcurr, center(1), center(2), center(3), ...
-    "Color", color, "Marker", ".", "MarkerSize", markersize);
+fv = isosurface(smallVolume, 0.5);
+p = patch(ax, fv);
+p.FaceColor = [0.9 0.6 0.6];
+p.EdgeColor = "none";
+p.FaceAlpha = 1.0;
 
-daspect([1, 1, 1])
-xticks([])
-yticks([])
-zticks([])
-lims = [min(voxels, [], 1); max(voxels, [], 1)];
-pad = 1;
+% isonormals(bigVolume, p);
 
-xlim(axcurr, [lims(1,1)-pad, lims(2,1)+pad]);
-ylim(axcurr, [lims(1,2)-pad, lims(2,2)+pad]);
-zlim(axcurr, [lims(1,3)-pad, lims(2,3)+pad]);
-axcurr.Color = "none";
-axis(axcurr, "off");
-box(axcurr, "off")
+axis(ax, "equal");
+axis(ax, "tight");
+view(ax, 3);
+grid(ax, "on");
+xlabel(ax, "x");
+ylabel(ax, "y");
+zlabel(ax, "z");
+title(ax, "Outlier components");
 
-% ====================================================================
-% yz
-% ====================================================================
+camlight(ax, "headlight");
+lighting(ax, "gouraud");
 
-axcurr = nexttile;
-plotVoxelCubes(axcurr, voxels, [0.2 0.4 0.8], cube_opacity);
-view(axcurr, [90 0]);
-title(axcurr, "YZ view")
-hold(axcurr, "on")
+applyStructToHandle(ax, objectConfig);
+applyStructToHandle(fig, sceneConfig);
 
-dir = orientation(:) / norm(orientation);
-span = max(max(voxels, [], 1) - min(voxels, [], 1));
-p0 = center(:).' - 0.5 * span * dir.';
-p1 = center(:).' + 0.5 * span * dir.';
 
-plot3(axcurr, [p0(1) p1(1)], [p0(2) p1(2)], [p0(3) p1(3)], ...
-    "Color", color, "LineStyle", "-", "LineWidth", linewidth);
-plot3(axcurr, center(1), center(2), center(3), ...
-    "Color", color, "Marker", ".", "MarkerSize", markersize);
+%% Save file
+filename = fullfile(outdir, "chunk_3d_2.png");
+exportgraphics(fig, filename, "Resolution", 300);
 
-daspect([1, 1, 1])
-xticks([])
-yticks([])
-zticks([])
-lims = [min(voxels, [], 1); max(voxels, [], 1)];
+filename = fullfile(outdir, "chunk_3d_2.pdf");
+exportgraphics(fig, filename, "ContentType", "vector");
 
-xlim(axcurr, [lims(1,1)-pad, lims(2,1)+pad]);
-ylim(axcurr, [lims(1,2)-pad, lims(2,2)+pad]);
-zlim(axcurr, [lims(1,3)-pad, lims(2,3)+pad]);
-axcurr.Color = "none";
-axis(axcurr, "vis3d");
-axis(axcurr, "off")
+%% Read and plot attenuation data
+T = readtable("data/attenuation.csv");
 
-% ====================================================================
-% yz
-% ====================================================================
-axcurr = nexttile;
-plotVoxelCubes(axcurr, voxels, [0.2 0.4 0.8], cube_opacity);
-view(axcurr, [180 0]);
-title(axcurr, "ZX view")
-hold(axcurr, "on")
+vars = T.Properties.VariableNames;
 
-dir = orientation(:) / norm(orientation);
-span = max(max(voxels, [], 1) - min(voxels, [], 1));
-p0 = center(:).' - 0.5 * span * dir.';
-p1 = center(:).' + 0.5 * span * dir.';
+fig = figure(12);
+theme(fig, "light");
+ax = axes(fig);
+clf;
+hold on;
+grid on;
 
-plot3(axcurr, [p0(1) p1(1)], [p0(2) p1(2)], [p0(3) p1(3)], ...
-    "Color", color, "LineStyle", "-", "LineWidth", linewidth);
-plot3(axcurr, center(1), center(2), center(3), ...
-    "Color", color, "Marker", ".", "MarkerSize", markersize);
+mask_xx = vars == "energy_keV";
+mask_yy = vars == "mu_over_rho_cm2_per_g";
 
-daspect([1, 1, 1])
-xticks([])
-yticks([])
-zticks([])
-lims = [min(voxels, [], 1); max(voxels, [], 1)];
-
-xlim(axcurr, [lims(1,1)-pad, lims(2,1)+pad]);
-ylim(axcurr, [lims(1,2)-pad, lims(2,2)+pad]);
-zlim(axcurr, [lims(1,3)-pad, lims(2,3)+pad]);
-axcurr.Color = "none";
-axis(axcurr, "vis3d");
-axis(axcurr, "off")
+mats = unique(T.material);
+for k = 1:numel(mats)
+    mat = mats{k};
+    mask = T.material == string(mat);
+    x = T(mask, :);
+    xx = x{:, mask_xx};
+    yy = x{:, mask_yy};
+    plot(xx, yy, "DisplayName", mat);
 end
+
+xlim([0, 100]);
+xlabel("Energy [$keV$]", "interpreter", "latex")
+
+yscale("log");
+axis tight
+ylabel("Attenuation $\frac{\mu}{\rho}\, \left[cm^2/g\right]$", "interpreter", "latex");
+
+legend("Location", "best");
+
+title("Attenuation data from NIST");
+
+set(gcf, "Units", "centimeters");
+set(gcf, "Position", [0, 0, figsize]);
+filename = fullfile(outdir, "attenuation_data.png");
+exportgraphics(gcf, filename, "Resolution", 300);
+
+%% Functions
