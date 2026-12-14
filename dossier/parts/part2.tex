@@ -1,8 +1,8 @@
 \chapter{Digital Image Correlation}
 
 %Provide a short overview of DIC:
-%• What are the different types of DIC?
-%• What is local vs global DIC and cumulative versus incremental?
+% What are the different types of DIC?
+% What is local vs global DIC and cumulative versus incremental?
 There are a few ways to go about DIC and the method can be tweaked in a number of ways. Firstly, DIC can be incremental where, to evaluate image $\mathcal{I}_i$  we compare it to image $\mathcal{I}_{i-N}$  where N is some constant. The advantage is that the resulting fields can be immediately compared to instantaneous phenomena, such as velocity, acceleration, or other rate-dependent quantities. The disadvantage is if a global quantity is sought, such as the total strain, all incremental strains must be summed. This is not only difficult as each pixel in the original image must be tracked throughout the sequence,  which can lead to amplification of sub-pixel interpretation errors.
 
 At the extreme as $N\rightarrow\infty$ we have cumulative DIC, where each image $\mathcal{I}_i$ is compared to the first image $\mathcal{I}_0$. This is most beneficial when studying global phenomena, but is more difficult as, potentially, larger search spaces must be used. Hence it is also more time consuming. 
@@ -18,15 +18,15 @@ In projection-based DVS we can somehow use predictions of the deformation to red
 
 If you have two cameras you can detect depth, i.e. now we can measure either out-of-plane displacement or study curved surfaces. 
 
-%• What can one measure using DIC (and how does this differ with 2D, 3D-surface and 3D-volume/DVC)?
+% What can one measure using DIC (and how does this differ with 2D, 3D-surface and 3D-volume/DVC)?
 
 
-%• What are the experimental constraints for the different DIC (2D-surface. 3D-surface, 3D-Volume) approaches, i.e., what is required use 2D/3D/Volume DIC to monitor an experiment? (sample preparation, type of deformation, type of images, experimental set-up constraints, etc.)
+% What are the experimental constraints for the different DIC (2D-surface. 3D-surface, 3D-Volume) approaches, i.e., what is required use 2D/3D/Volume DIC to monitor an experiment? (sample preparation, type of deformation, type of images, experimental set-up constraints, etc.)
 Digital volume correlation compares digital volumes, requires radiography. 
 
 With tomography we're able to compute the full strain tensor.
 
-%• Describe a basic (local) DIC analysis processing flow (DIC algorithm)
+% Describe a basic (local) DIC analysis processing flow (DIC algorithm)
 The basic DIC analysis processing flow is as follows. 
 
 %\begin{list}
@@ -36,10 +36,10 @@ The basic DIC analysis processing flow is as follows.
 %	\item[iv] For each pixel\\ %$p \in \mathcal{W}$ \\
 %\end{list}
 
-%• Why is subpixel resolution on displacements needed and how can it be achieved
+% Why is subpixel resolution on displacements needed and how can it be achieved
 The displacement field never integer multiples of the grid size, but in comparing pixel intensities we can realistically only get integer displacements. This is problematic for many reasons: 1) the strain field, which is the spatial derivative of the displacement field, will have "jumps" in the transition between two regions with different values, and 2) we risk getting checker-boarding where displacements lower than the grid-size are rounded to zero, resulting in zero strain. To combat this issue we use interpolation, either in the grey-scale pixel values to get estimates of the intensity "between" pixels, or we interpolate the correlation function value between grid-points, and hence get a non-integer displacement. The grey-scale pixel interpolation can be extended to include displacement or arbitrary morphing such as rotations and stretching. This can improve robustness when the sample experiences large deformations locally between images.  
 
-%• Why might one use DIC in experimental mechanics?
+% Why might one use DIC in experimental mechanics?
 There are several reasons to use DIC in experimental mechanics, the identification of boundary conditions, study of non-homogeneous phenomena, identify model parameters to name a few. We are also able to study multi-scale phenomena, such as tracking grain boundaries, which is fundamental to material modeling of for example steel.
 
-%• How can DIC be used to develop improved material models
+% How can DIC be used to develop improved material models
