@@ -84,9 +84,13 @@
 	%The handout also explains that beam hardening can cause cupping or dark bands and that ring artifacts can arise from detector defects or dirt. It notes that the Zeiss system mitigates ring artifacts using dynamic ring removal. This summarizes the prescribed workflow; it does not establish which steps were completed or what settings were ultimately used.
 	
 	\subsection{Tomography}
+	The attenuation of X-Rays are governed by the Beer-Lambert attenuation law, \textcolor{red}{cite}
+	\begin{equation}
+		\ln{\frac{N}{N_0}}(y_i, z_i) = -\int_{x_0}^{x_e}\mu(x, y_i, z_i)dx
+	\end{equation}
+	where $N$ is the intensiy measured at position $(y_i, z_i)$, and $N_0$ is the intensity measured at the same position without the sample present. $\mu$ is the attenuation coefficient at position $(x, y, z)$. To recreate a 3D representation of the sample, we take radiographs for multiple angles, and either back-propagate the intensity values or use the inverse radon transform \textcolor{red}{not sure about this}
 	
-	The intensity values for each radiograph is back-propagated by Beer-Lambert ????.
-	
+	The attenuation depends on the
 	
 	\begin{figure}
 		\centering
