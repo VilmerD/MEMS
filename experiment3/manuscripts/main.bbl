@@ -1,9 +1,17 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Beer(1852)]{Beer1852}
+August Beer.
+\newblock Bestimmung der absorption des rothen lichts in farbigen
+  fl{\"u}ssigkeiten.
+\newblock \emph{Annalen der Physik und Chemie}, 162\penalty0 (5):\penalty0
+  78--88, 1852.
+\newblock \doi{10.1002/andp.18521620505}.
 
 \bibitem[{National Institute of Standards and
   Technology}({\natexlab{a}})]{nist_graphite_attenuation}
@@ -40,6 +48,12 @@
   \url{https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z14.html},
   {\natexlab{d}}.
 \newblock Accessed 2026-12-14.
+
+\bibitem[Ando(2013)]{ando2013experimental}
+Edward Ando.
+\newblock \emph{Experimental investigation of microstructural changes in
+  deforming granular media using x-ray tomography}.
+\newblock PhD thesis, Universit{\'e} de Grenoble, 2013.
 
 \bibitem[Alfredsson(2014)]{alfredsson2014handbok}
 Bo~Alfredsson, editor.

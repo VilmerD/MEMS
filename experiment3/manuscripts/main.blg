@@ -1,4 +1,4 @@
-This is BibTeX, Version 0.99d (TeX Live 2023)
+This is BibTeX, Version 0.99d (TeX Live 2025/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: unsrtnat.bst
@@ -7,45 +7,45 @@ Warning--empty year in nist_graphite_attenuation
 Warning--empty year in nist_iron_attenuation
 Warning--empty year in nist_molybdenum_attenuation
 Warning--empty year in nist_silicon_attenuation
-You've used 5 entries,
+You've used 7 entries,
             2481 wiz_defined-function locations,
-            572 strings with 5218 characters,
-and the built_in function-call counts, 1389 in all, are:
-= -- 119
-> -- 36
-< -- 5
-+ -- 23
-- -- 10
-* -- 65
-:= -- 218
-add.period$ -- 19
-call.type$ -- 5
-change.case$ -- 10
-chr.to.int$ -- 2
-cite$ -- 9
-duplicate$ -- 77
-empty$ -- 155
-format.name$ -- 15
-if$ -- 300
+            587 strings with 5552 characters,
+and the built_in function-call counts, 1973 in all, are:
+= -- 177
+> -- 50
+< -- 7
++ -- 31
+- -- 14
+* -- 102
+:= -- 316
+add.period$ -- 26
+call.type$ -- 7
+change.case$ -- 13
+chr.to.int$ -- 4
+cite$ -- 11
+duplicate$ -- 111
+empty$ -- 211
+format.name$ -- 21
+if$ -- 421
 int.to.chr$ -- 4
-int.to.str$ -- 6
-missing$ -- 1
-newline$ -- 37
-num.names$ -- 16
-pop$ -- 66
+int.to.str$ -- 8
+missing$ -- 2
+newline$ -- 48
+num.names$ -- 22
+pop$ -- 78
 preamble$ -- 1
-purify$ -- 5
+purify$ -- 7
 quote$ -- 0
-skip$ -- 38
+skip$ -- 59
 stack$ -- 0
-substring$ -- 10
-swap$ -- 14
+substring$ -- 33
+swap$ -- 18
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 32
+type$ -- 46
 warning$ -- 4
-while$ -- 10
+while$ -- 16
 width$ -- 0
-write$ -- 77
+write$ -- 105
 (There were 4 warnings)

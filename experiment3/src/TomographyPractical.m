@@ -208,53 +208,91 @@ cb.TickLabels = ["C", "Fe", "Mo"];
 filename = fullfile(outdir, "segmentations.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
-%% 3D-visualization
+%% Segment version 1
+% phase1_clean = uint8(data_sliced);
+% phase1_clean(phase1_mask == 0) = 0;
+% phase1_clean(phase1_mask == 1) = 1;
+% phase1_clean = uint8(phase1_clean);
+% 
+% phase1_conn = bwconncomp(phase1_clean);
+% phase1_labels = labelmatrix(phase1_conn);
+% 
+% phase1_stats = regionprops3(phase1_labels, ...
+%     'Volume', 'VoxelList', 'EigenVectors', 'Centroid');
+% 
+% clear phase1_clean phase1_conn
+
+%% Plot big chunk
+% volumes = [phase1_stats.Volume];
+% [idx_chunk, ~] = find(max(volumes) == volumes, 1, 'first');
+% 
+% mask_chunk = phase1_labels * 0;
+% mask_chunk(phase1_labels == idx_chunk) = 1;
+% mask_chunk = uint8(mask_chunk);
+% PlotSlices(figure(7), mask_chunk, sl1_x_sliced, sl2_y_sliced, sl3_z_sliced);
+% set(gcf, "Units", "centimeters");
+% set(gcf, "Position", [0, 0, figsize]);
+% 
+% filename = fullfile(outdir, "chunk_segmented.png");
+% exportgraphics(gcf, filename, "Resolution", 300);
+%% Segment version 2
 phase1_clean = uint8(data_sliced);
 phase1_clean(phase1_mask == 0) = 0;
 phase1_clean(phase1_mask == 1) = 1;
 phase1_clean = uint8(phase1_clean);
 
-phase1_conn = bwconncomp(phase1_clean);
-phase1_labels = labelmatrix(phase1_conn);
+bin2 = bwareaopen(phase1_clean, 10);
+dist1 = bwdist(1 - bin2);
 
-phase1_stats = regionprops3(phase1_labels, ...
-    'Volume', 'VoxelList', 'EigenVectors', 'Centroid');
+dist2 = imhmax(dist1, 2);
+peak = imregionalmax(dist2, 26);
+marks = bwlabeln(peak, 26);
 
-clear phase1_clean phase1_conn
-%% Plot big chunk
+surf = imimposemin(-dist1, marks > 0, 26);
+labels = watershed(surf, 26);
+
+labels(bin2 == 0) = 0;
+
+phase1_stats = regionprops3(labels, ...
+    'Volume', 'VoxelList', 'EigenVectors', 'Centroid', 'EquivDiameter', 'PrincipalAxisLength');
+
+%% Filter bad spheres
+% Filter out high and low aspect ratio spheres
+nmax = size(phase1_stats, 1);
+
+conds = zeros(nmax, 1);
+for i = 1:nmax
+    spherev = phase1_stats(i, :);
+    conds(i) = spherev.PrincipalAxisLength(1) / spherev.PrincipalAxisLength(3);
+end
+
+aspect_min = 2/3;
+aspect_max = 1.0 / aspect_min;
+mask_cond = (conds > aspect_max) + (conds < aspect_min);
+
+% Filter by size and condition number
 volumes = [phase1_stats.Volume];
-[idx_chunk, ~] = find(max(volumes) == volumes, 1, 'first');
-
-mask_chunk = phase1_labels * 0;
-mask_chunk(phase1_labels == idx_chunk) = 1;
-mask_chunk = uint8(mask_chunk);
-PlotSlices(figure(7), mask_chunk, sl1_x_sliced, sl2_y_sliced, sl3_z_sliced);
-set(gcf, "Units", "centimeters");
-set(gcf, "Position", [0, 0, figsize]);
-
-filename = fullfile(outdir, "chunk_segmented.png");
-exportgraphics(gcf, filename, "Resolution", 300);
-
-%% Remove chunk and small pixels
-vmax = 1e5;
+vmax = 5e4;
 vmin = 27;
 [idxmax, v] = find(volumes > vmax);
 [idxmin, v] = find(volumes < vmin);
 idx_outside = [idxmax(:); idxmin(:)];
+idx_outside = unique([idx_outside; find(mask_cond)]);
 
 phase1_stats_clean = phase1_stats;
 phase1_stats_clean(idx_outside, :) = [];
+%% Plot volumes
+
 volumes_clean = phase1_stats_clean.Volume * pixel_size^3 * 1e15;
 
-% Plot volumes
 figure(8);
 theme(gcf, "light");
 clf(gcf);
-histogram(volumes_clean, 2e2, "EdgeAlpha", 0.8);
+histogram(volumes_clean, 5e1, "EdgeAlpha", 0.8);
 yscale("log");
 ylim([0.5, 1e3]);
 xscale("log");
-xlim([0, 2e3]);
+xlim([0, 400]);
 xticks([0, 10, 100, 300, 1500]);
 
 title("Filtered Grains")
@@ -268,17 +306,16 @@ filename = fullfile(outdir, "histogram_grains_volume.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
 
-%% Now run statistics on the phase
+%% Plot the first eigenvectors components
 orientations = zeros(size(phase1_stats_clean, 1), 3);
 
 nmax = size(phase1_stats_clean, 1);
 for i = 1:nmax
-    spherei = phase1_stats_clean(i, :);
-    ee = spherei.EigenVectors{:};
+    spherev = phase1_stats_clean(i, :);
+    ee = spherev.EigenVectors{:};
     orientations(i, :) = ee(:, 1);
 end
 
-% Plot the eigenvectors
 figure(9);
 theme(gcf, "light");
 clf(gcf);
@@ -314,9 +351,8 @@ exportgraphics(gcf, filename, "Resolution", 300);
 
 %% Make visualization of some of the extreme cases
 
-[ihorz, ~] = find(abs(zComp) < 1e-2, 5, 'first');
-[ivert, ~] = find(zComp > 0.99, 5, "first");
-
+[ihorz, ~] = find(abs(zComp) < 1e-2, 1, 'first');
+[ivert, ~] = find(zComp > 0.99, 1, "first");
 
 figure(10);
 theme(gcf, "light");
@@ -324,71 +360,140 @@ clf(gcf);
 set(gcf, "Units", "centimeters");
 set(gcf, "Position", [0, 0, figsize*2]);
 
-tiledlayout(2, 3, "TileSpacing", "tight", "Padding", "loose");
+t = tiledlayout(2, 3, "TileSpacing", "tight", "Padding", "compact");
 
-spherei = phase1_stats_clean(ivert(1), :);
-PlotGrain(t, spherei);
+spherev = phase1_stats_clean(ivert(1), :);
+PlotGrain(t, spherev);
 
-spherei = phase1_stats_clean(ihorz(1), :);
-PlotGrain(t, spherei);
+sphereh = phase1_stats_clean(ihorz(1), :);
+PlotGrain(t, sphereh);
 
 filename = fullfile(outdir, "grains_comparison.png");
 exportgraphics(gcf, filename, "Resolution", 300);
 
+
+%% Make strain mapping in z-direction
+
+% Mask out interesting grains
+zmin = 0.80;
+mask_zz = orientations(:, 3) > zmin;
+grains_zz = phase1_stats_clean(mask_zz, :);
+
+f_mean = @(x, y, z) (x .* y .* z).^(1.0/3.0);
+
+% Compute strain based on principal axis lengths
+princ =  grains_zz.PrincipalAxisLength(:, :);
+length_z_curr = princ(:, 1);
+length_z_init = f_mean(princ(:, 1), princ(:, 2), princ(:, 3));
+strainZ = (length_z_curr - length_z_init) ./ length_z_init;
+
+%% Histogram of strains
+figure(12);
+theme(gcf, "light");
+clf(gcf);
+histogram(strainZ*100, 30, "Normalization", "probability", ...
+    "EdgeColor", "none", "FaceColor", [0.2 0.4 0.8]);
+xlabel("$\epsilon_{zz}$ [\%]", 'interpreter', 'latex');
+ylabel("Probability");
+grid on;
+
+set(gcf, "Units", "centimeters");
+set(gcf, "Position", [0, 0, figsize]);
+
+filename = fullfile(outdir, "histogram_grains_strain.png");
+exportgraphics(gcf, filename, "Resolution", 300);
+
+%% Set strain in each grain equal to estimate
+X_samp = [];
+Y_samp = [];
+Z_samp = [];
+V_samp = [];
+
+for k = 1:size(grains_zz, 1)
+    graini = grains_zz(k, :);
+    % vl = graini.VoxelList{:};
+    % X_samp = [X_samp; vl(:, 1)];
+    % Y_samp = [Y_samp; vl(:, 2)];
+    % Z_samp = [Z_samp; vl(:, 3)];
+    % V_samp = [V_samp; ones(size(vl, 1), 1) * strainZ(k)];
+    c = graini.Centroid;
+    X_samp = [X_samp; c(1)];
+    Y_samp = [Y_samp; c(2)];
+    Z_samp = [Z_samp; c(3)];
+    V_samp = [V_samp; strainZ(k)];
+end
+
+strain_map = scatteredInterpolant(X_samp, Y_samp, Z_samp, V_samp, "linear", "linear");
+%%
+% Interpolate strain in grains to outside grains
+[NX, NY, NZ] = size(bin2);
+skip = 4;
+xx = 1:skip:NX;
+yy = 1:skip:NY;
+zz = 1:skip:NZ;
+sampleMask = mask_sliced(xx, yy, zz) ~= 0;
+[Xq, Yq, Zq] = ndgrid(xx, yy, zz);
+
+strains = zeros(size(Xq), "like", V_samp);
+strains(sampleMask) = strain_map(Xq(sampleMask), Yq(sampleMask), Zq(sampleMask));
+
+
+%% Functions
+
 %% Make volume view of the chunk
 close all;
-volumeViewer(mask_chunk);
+% volumeViewer(mask_chunk);
 
 %% Make volume view of the chunk
 % Mask the big chunk and small chunks
-[bigVolume, bigStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmax);
-[smallVolume, smallStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmin);
-
-fig = figure(11);
-theme(fig, "light");
-clf(fig);
-set(fig, "Units", "centimeters");
-set(fig, "Position", [0, 0, figsize]);
-
-ax = axes(fig);
-hold(ax, "on");
-
-fv = isosurface(bigVolume, 0.5);
-p = patch(ax, fv);
-p.FaceColor = [0.2 0.6 0.9];
-p.EdgeColor = "none";
-p.FaceAlpha = 1.0;
-
-fv = isosurface(smallVolume, 0.5);
-p = patch(ax, fv);
-p.FaceColor = [0.9 0.6 0.6];
-p.EdgeColor = "none";
-p.FaceAlpha = 1.0;
-
-% isonormals(bigVolume, p);
-
-axis(ax, "equal");
-axis(ax, "tight");
-view(ax, 3);
-grid(ax, "on");
-xlabel(ax, "x");
-ylabel(ax, "y");
-zlabel(ax, "z");
-title(ax, "Outlier components");
-
-camlight(ax, "headlight");
-lighting(ax, "gouraud");
-
-applyStructToHandle(ax, objectConfig);
-applyStructToHandle(fig, sceneConfig);
+% [bigVolume, bigStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmax);
+% [smallVolume, smallStats] = maskPhaseLabels(phase1_labels, phase1_stats, idxmin);
+% 
+% fig = figure(11);
+% theme(fig, "light");
+% clf(fig);
+% set(fig, "Units", "centimeters");
+% set(fig, "Position", [0, 0, figsize]);
+% 
+% ax = axes(fig);
+% hold(ax, "on");
+% 
+% fv = isosurface(bigVolume, 0.5);
+% p = patch(ax, fv);
+% p.FaceColor = [0.2 0.6 0.9];
+% p.EdgeColor = "none";
+% p.FaceAlpha = 1.0;
+% 
+% fv = isosurface(smallVolume, 0.5);
+% p = patch(ax, fv);
+% p.FaceColor = [0.9 0.6 0.6];
+% p.EdgeColor = "none";
+% p.FaceAlpha = 1.0;
+% 
+% % isonormals(bigVolume, p);
+% 
+% axis(ax, "equal");
+% axis(ax, "tight");
+% view(ax, 3);
+% grid(ax, "on");
+% xlabel(ax, "x");
+% ylabel(ax, "y");
+% zlabel(ax, "z");
+% title(ax, "Outlier components");
+% 
+% camlight(ax, "headlight");
+% lighting(ax, "gouraud");
+% 
+% applyStructToHandle(ax, objectConfig);
+% applyStructToHandle(fig, sceneConfig);
 
 
 %% Save file
-filename = fullfile(outdir, "chunk_3d_2.png");
-exportgraphics(fig, filename, "Resolution", 300);
-
-filename = fullfile(outdir, "chunk_3d_2.pdf");
-exportgraphics(fig, filename, "ContentType", "vector");
+% filename = fullfile(outdir, "chunk_3d_2.png");
+% exportgraphics(fig, filename, "Resolution", 300);
+% 
+% filename = fullfile(outdir, "chunk_3d_2.pdf");
+% exportgraphics(fig, filename, "ContentType", "vector");
 
 %% Read and plot attenuation data
 T = readtable("data/attenuation.csv");
@@ -430,5 +535,3 @@ set(gcf, "Units", "centimeters");
 set(gcf, "Position", [0, 0, figsize]);
 filename = fullfile(outdir, "attenuation_data.png");
 exportgraphics(gcf, filename, "Resolution", 300);
-
-%% Functions

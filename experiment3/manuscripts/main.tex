@@ -22,10 +22,16 @@
 \usepackage{booktabs}
 \usepackage{float}
 \usepackage{caption}
+\usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage[numbers]{natbib}
 
+%----------------------------------------------------------
+% My own packages
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+%----------------------------------------------------------
 
 % ---------- Report details: edit these ----------
 \newcommand{\reporttitle}{Image analysis of ductile steel sample}
@@ -61,7 +67,7 @@
 		\address{\course\\\institution}
 		
 		\begin{abstract}
-			In this experiment a deformed ductile steel sample is imaged using tomography. The resulting images are processed in MATLAB, wherein they are firstly studied qualitatively, and then segmented based on the constituent materials and a histogram of the relative intensity of each voxel. The sample is then quantitatively analyzed by studying the principal direction of the spherical graphite inclusions. The data shows a clear preferred direction of alignment (elongation) consistent with the direction of external loading. It also shows some contraction along the orthogonal direction.
+			\textcolor{black}{In this experiment, a deformed ductile steel sample is imaged using tomography. The resulting images are processed in MATLAB, first studied qualitatively, and then segmented based on the constituent materials and the relative intensity of each voxel. The sample is then quantitatively analyzed by studying the principal directions of the spherical graphite inclusions. The data show a clear preferred alignment direction consistent with the direction of external loading. The strain was estimated to be about $15\%$.}
 		\end{abstract}
 		
 		\begin{keyword}
@@ -71,51 +77,55 @@
 	\end{frontmatter}
 	
 	\section{Introduction}
-	Ductile cast iron is (DCI) is a common material used for instance by Scania in the construction of engine blocks. 
+\textcolor{black}{Ductile cast iron (DCI) is used in engineering applications that require a combination of strength and castability. Its microstructure contains graphite nodules within a metallic matrix, and the size, shape, and distribution of these inclusions influence how the material deforms and where damage may develop. In the present SiMo51 specimen, the graphite nodules and surrounding matrix are examined after tensile loading.}
+
+\textcolor{black}{X-ray tomography provides a non-destructive way to examine the internal structure of a specimen in three dimensions. Because different regions attenuate X-rays differently, the reconstructed volume contains intensity variations that can be used to distinguish material phases and identify deformation-related features. The image is not automatically a map of individual grains, however: artifacts, limited spatial resolution, and similar attenuation between phases can make segmentation uncertain.}
+
+\textcolor{black}{This report analyzes a tensile-loaded ductile cast iron specimen using reconstructed tomography images. The analysis focuses on identifying and separating graphite-rich regions, describing their morphology and principal directions, and estimating their axial strain. These measurements are used to assess whether the graphite nodules show a preferred alignment consistent with the loading direction.}
 	
 	\section{Method}
 	This experiment is concerned with the X-ray tomography of a ductile cast iron (DCI) SiMo51 specimen, an approximately 1.4 mm diameter mini tensile-test sample that has already undergone tensile loading during an in-situ X-ray tomography and 3DXRD experiment. Its microstructure consists of a ferrite matrix with graphite spheroids and carbides. The aim is to image and interpret the material’s microstructure and deformation-related features.
 	
 	\subsection{Experimental Setup}
-	The prescribed acquisition uses a Zeiss Xradia Versa 730 laboratory X-ray microscope. The sample is mounted securely, aligning its centre at $0^\circ$ and $90^\circ$ using the webcam, and selecting optics to suit the desired voxel size and field of view. The standard starting settings are 140 kV, 21 W, air filter, 0.6 s exposure, and binning 4. Radiographs and reference images are used to check transmission and image intensity. The voltage is adjusted to reach 20–35\% transmission, setting exposure to at least 0.6 s so image intensities exceed 5000, and the projection count was chosen using the rule \((\pi/2)\times\) the number of detector pixels across the image. With binning 4, 512 pixels are used for this calculation.
+	\textcolor{black}{The prescribed acquisition uses a Zeiss Xradia Versa 730 laboratory X-ray microscope. The sample is mounted securely, and its centre is aligned at $0^\circ$ and $90^\circ$ using the webcam. Optics are selected to suit the desired voxel size and field of view. The standard starting settings are 140 kV, 21 W, an air filter, a 0.6 s exposure, and binning 4. Radiographs and reference images are used to check transmission and image intensity. The voltage is adjusted to reach 20--35\% transmission, and the exposure is set to at least 0.6 s so that image intensities exceed 5000. The number of projections is chosen using the rule \((\pi/2)\times\) the number of detector pixels across the image. With binning 4, 512 pixels are used for this calculation.}
 	
 	For post-processing, the radiography data are opened in Scout \& Scan reconstruction software. The centre of rotation is checked by reconstructing slices with different offsets. A line intensity profile across a slice is used to assess cupping from beam hardening; if present, correction strength is adjusted to flatten the profile. The volume is then reconstructed, viewed in Dragonfly, and exported as TIFF slice images for later analysis.
 	
 	%The handout also explains that beam hardening can cause cupping or dark bands and that ring artifacts can arise from detector defects or dirt. It notes that the Zeiss system mitigates ring artifacts using dynamic ring removal. This summarizes the prescribed workflow; it does not establish which steps were completed or what settings were ultimately used.
 	
 	\subsection{Tomography}
-	The attenuation of X-Rays are governed by the Beer-Lambert attenuation law, \textcolor{red}{cite}
+	\textcolor{black}{X-ray attenuation is governed by the Beer--Lambert law \cite{Beer1852}.}
 	\begin{equation}
-		\ln{\frac{N}{N_0}}(y_i, z_i) = -\int_{x_0}^{x_e}\mu(x, y_i, z_i)dx
+		\ln\left({\frac{N(y_i, z_i)}{N_0}}\right) = -\int_{x_0}^{x_e}\mu(x, y_i, z_i)dx
 	\end{equation}
-	where $N$ is the intensiy measured at position $(y_i, z_i)$, and $N_0$ is the intensity measured at the same position without the sample present. $\mu$ is the attenuation coefficient at position $(x, y, z)$. To recreate a 3D representation of the sample, we take radiographs for multiple angles, and either back-propagate the intensity values or use the inverse radon transform \textcolor{red}{not sure about this}
-	
-	The attenuation depends on the
+	\textcolor{black}{Here, $N$ is the intensity measured at position $(y_i, z_i)$, and $N_0$ is the intensity measured at the same position without the sample. The attenuation coefficient, $\mu$, varies with position $(x, y, z)$. To reconstruct a 3D representation of the sample, radiographs are acquired at multiple angles and back-projected to form an image. X-ray attenuation depends on the element and can be found in tabulated data.}
 	
 	\begin{figure}
 		\centering
 		\includegraphics[width=0.95\columnwidth]{attenuation_data.png}
-		\caption{Attenuation data for the 4 constituent elements in the DCI sample over the energy range of the machine.}
+		\caption{Attenuation data for the four constituent elements in the DCI sample over the energy range of the machine.}
 		\label{fig:introduction:attenuation}
 	\end{figure}
 	
-	Figure \ref{fig:introduction:attenuation} shows the attenuation coefficients for carbon, iron, molybdenum and silicon \citep{nist_graphite_attenuation, nist_iron_attenuation, nist_molybdenum_attenuation, nist_silicon_attenuation}. For energies around $40\text{keV}$ we see good separation between the elements, however as the energy is increased, to circa $100\text{keV}$, the separation between silicon and graphite in particular degrades. So as the beam hardens, it will be more difficult to separate those phases, in particular. 
+	Figure \ref{fig:introduction:attenuation} shows the attenuation coefficients for carbon, iron, molybdenum and silicon \citep{nist_graphite_attenuation, nist_iron_attenuation, nist_molybdenum_attenuation, nist_silicon_attenuation}. For energies around $40\text{keV}$ we see good separation between the elements, however as the energy is increased, to circa $100\text{keV}$, the separation between silicon and graphite in particular degrades. So as the beam hardens, it will be more difficult to separate those phases, in particular. Also, a wide energy spectrum will reduce the contrast between these two phases.
 	
-	\subsection{Image analysis}
-	To analyze the principal directions of the graphite grains, we need the covariance matrix, which is defined as
+	\subsection{Image analysis} \label{sec:method:segment}
+	\textcolor{black}{To analyze the principal directions of the graphite grains, we calculate the covariance matrix, defined as follows:}
 	\begin{equation*}
 		\textbf{A} = %
 		\begin{bmatrix}
 			\text{Cov}(x, x) & \text{Cov}(x, y) & \text{Cov}(x, z) \\
-			\text{Cov}(x, y) & \text{Cov}(y, y) & \text{Cov}(y, z) \\
-			\text{Cov}(z, y) & \text{Cov}(z, y) & \text{Cov}(z, z)
+			\text{Cov}(y, x) & \text{Cov}(y, y) & \text{Cov}(y, z) \\
+			\text{Cov}(z, x) & \text{Cov}(z, y) & \text{Cov}(z, z)
 		\end{bmatrix}
 	\end{equation*}
-	where $x$ $y$ and $z$ contain the grain's constitutive pixel's coordinates and 
+	\textcolor{black}{where $x$, $y$, and $z$ contain the coordinates of the pixels that make up the grain, and}
 	\begin{equation*}
 		\text{Cov}(a, b) = \frac{1}{|a|\,|b|}\sum_i\left(a_i - \overline{a}\right)\left(b_i - \overline{b}\right)
 	\end{equation*}
-	gives the covariance between data $a$ and $b$. The eigenvectors of $\textbf{A}$ give information of the orientation of the grain. In particular, the eigenvector with the largest eigenvalue gives the principal direction of the grain. For instance, a perfect sphere has no preferred eigenvector, so it's eigenvalues are all 1 and the eigenvectors point in the cardinal directions\footnote{since a Cartesian coordinate system is used, and the detector uses a rectangular grid of pixels, there will be some bias in these direction although, by construction, a perfect sphere has no inherent preferred direction}. On the other hand, the principal direction of an ellipse which is elongated in the z-direction, points straight in the z-direction. The eigenvalue of the principal direction is the covariance measured in that direction. It is, unfortunately, not directly related to how much the sphere is elongated. 
+	gives the covariance between data $a$ and $b$. The eigenvectors of $\textbf{A}$ give information of the orientation of the grain. In particular, the eigenvector with the largest eigenvalue gives the principal direction of the grain. For instance, a perfect sphere has no preferred eigenvector, so its eigenvalues are all equal and the eigenvectors point in the cardinal directions\footnote{since a Cartesian coordinate system is used, and the detector uses a rectangular grid of pixels, there will be some bias in these direction although, by construction, a perfect sphere has no inherent preferred direction}. On the other hand, the principal direction of an ellipse which is elongated in the z-direction, points straight in the z-direction. The eigenvalue of the principal direction is the covariance measured in that direction. It is, unfortunately, not directly related to how much the sphere is elongated. 
+	
+	\textcolor{black}{To segment the grains, we use the method outlined in Chapter 4 of \citet{ando2013experimental}, summarized in Algorithm \ref{alg:phase1-segmentation}. The method uses peaks in the Euclidean distance map of the binarized image as markers for grain centers. The watershed algorithm then divides the image into grains and background. Finally, we compute region properties to characterize each grain.}
 	
 	\section{Results and Discussion}
 	% • You should include visualisations in 2D and 3D of the tomography data that show the key features of the material (perhaps annotate the images).
@@ -150,22 +160,22 @@
 	\begin{figure*}
 		\centering
 		\includegraphics[width=0.95\textwidth]{initial_annotated.png}
-		\caption{Slices of raw data after post-processing. Dashed lines show position of slices in orthogonal direction. Note that there is a clear discoloration at the very top and bottom, which is assumed to come from the source not being a point (what's this called again?)}
+		\caption{\textcolor{black}{Slices of the raw data after post-processing. Dashed lines indicate the positions of slices in the orthogonal planes. The clear discoloration at the top and bottom is attributed to the source's finite focal-spot size.}}
 		\label{fig:results:slices_raw}
 	\end{figure*}
-			
-	\begin{figure}
+	
+	\textcolor{black}{First, the raw data is loaded into MATLAB, and slices are plotted in Figure \ref{fig:results:slices_raw}. The image shows clear spherical inclusions (light blue) within a matrix (yellow). A third, bright-yellow phase with less structure is also visible, though less clearly. The effect of using a laboratory source is evident as a colour discrepancy at the top and bottom of the sample. Figure \ref{fig:results:mean_over_xy} shows the mean intensity across slices in the $xy$-plane, where this variation is clear. Based on this figure, the data are cropped from pixel 90 to 420. This step is important for segmentation, which relies on clear separation between intensity values.}
+	
+	\begin{figure}[t!]
 		\centering
 		\includegraphics[width=0.95\columnwidth]{mean_over_height.png}
-		\caption{Mean intensity over slices parallel to the xy-plane. At around 100 and 420 pixels there is a clear drop in intensity. Interestingly we can also infer the clump of graphite due to the loss of intensity around the z-position of 200 pixels.}
+		\caption{\textcolor{black}{Mean intensity over slices parallel to the $xy$-plane. There is a clear drop in intensity around pixels 100 and 420. The intensity drop around $z=200$ pixels also suggests the presence of a graphite cluster.}}
 		\label{fig:results:mean_over_xy}
 	\end{figure}
 	
-	First, the raw data is loaded into MATLAB, and some slices are plotted, shown in Figure \ref{fig:results:slices_raw}. The first thing to note is that there are clear spherical inclusions (light blue), a matrix (yellow). Not quite as clear one can spot a third, bright yellow, phase which has less structure. We can also quite clearly see the effects of using a lab source, i.e. there is some discrepancy in color in the very top and bottom of the sample. Figure \ref{fig:results:mean_over_xy} shows the mean intensity over slices in the xy-plane. Here the aberration is quite clear. Based on this figure the data is cropped, from pixel 90 to 420\footnote{nice}. This step is important for segmentation, which relies on clear separation from the intensities.
+	\textcolor{black}{Before segmentation, we can make a few observations. The graphite nodules appear mostly spherical, with no preferred direction in the $xy$-slice. In the $xz$- and $yz$-slices, however, they appear slightly elongated. I suspect that the nodules were initially spherical and were stretched by the tensile loading.}
 	
-	Some observations can be made before moving on to segmentation. Firstly, the graphite nodules seem to be mostly spherically shaped. Looking at the xy-slice, there seems to be no preferential direction. However, looking at the xz and yz slices, they seem slightly elongated. I suspect that the nodules are all initially spherical, but are stretched due to the tensile loading.
-	
-	Three regions of interest, A, B and C are annotated. Region A looks to be a graphite nodule which has failed due to shear. It looks very different compared to region C, which has less structure and a smaller length-scale. Perhaps its the result of cracks forming in the matrix, or its a region of silicon. Region B has more structure, and in the yz-plane seems to be consisting of three neighboring nodules. Looking at the xz plane, the nodules blend together, and in the xy-plane its hard to see any structure. Perhaps three nodules were initially close, and have all failed, forming a band. Looking at the xy-slice we can see the initiation of cracks in the iron matrix at the interface between the failed nodules. Interestingly, the cracks are most prominent in the xy-plane, suggesting mode I failure \cite{alfredsson2014handbok}.
+	\textcolor{black}{Three regions of interest, A, B, and C, are annotated. Region A appears to be a graphite nodule that has failed in shear. It differs from region C, which has less structure and a smaller length scale. Region C may contain cracks in the matrix or silicon. Region B has more structure and appears to contain three neighbouring nodules in the $yz$-plane. In the $xz$-plane, the nodules blend together, while in the $xy$-plane their structure is difficult to discern. The three nodules may have been close together initially and then failed, forming a band. The $xy$-slice shows cracks initiating in the iron matrix at the interface between the failed nodules. The cracks are most prominent in the $xy$-plane, suggesting Mode I failure \cite{alfredsson2014handbok}.}
 
 %	\begin{figure}
 %		\centering
@@ -181,21 +191,7 @@
 		\caption{Histogram of the relative intensities. The threshold values between phases are shown as vertical lines. Phase 1 is between the first and second, phase 2 is between the second and third, and phase 3 is above the third vertical line.}
 		\label{fig:results:histogram_segmentation}
 	\end{figure}
- 
- 
- 	To segment the different phases, a histogram of the intensities is made, shown in Figure \ref{fig:results:histogram_segmentation}. Two clear peaks can be observed around $0.35$ and $0.70$ relative intensity. The first peak is assumed to originate from the graphite (phase 1), which was blue. We note that also the voids due to cracks appear light blue and will be incorrectly categorized as graphite. The second peak is assumed to originate from the iron matrix (phase 2), and constitutes a majority of the spectrum. The molybdenum (phase 3) is assumed to be contained in the remaining part of the spectrum, since only three non-void phases are expected in the ductile steel.
- 	
- 	Noteworthy is the lack of peak corresponding to phase 3, as opposed to phase 1 and phase 2 which both have very clear peaks. Also, the transition between the phases are not very clear. For example the distance between peaks makes up more than one third of the total spectrum. Although, it should be noted that a logarithmic scale is used for the y-axis, so the number of pixels in this transitional part is fewer than what it might appear from the figure. That withstanding, perhaps if more radiographs were taken would the separation be clearer. This may also raise the molybdenum peak.
- 	
- 	Also worth noting is that the separation between silicon and graphite worsens as the energies increase, see Figure \ref{fig:introduction:attenuation}. Perhaps this is what causes the poor segmentation and the large "clumps". 
-
-	\begin{figure*}
-		\centering
-		\includegraphics[width=0.95\textwidth]{segmentations.png}
-		\caption{Segmentation of the image based on the thresholds in Table \ref{tab:results:bounds}. Compared to the raw image in Figure \ref{fig:results:slices_raw}, we can see the effects of the cropping in the z-direction. We can also see the separation between the matrix and the graphite and the matrix and the molybdenum. Also, around the exterior of the sample there is a clear orange line, which is unexpected, as the graphite is spherical.}
-		\label{fig:results:segmentation}
-	\end{figure*}
-
+	
 	\begin{table}
 		\caption{Lower and upper bounds used for segmenting the different phases. }
 		\begin{tabular}{l|cc}
@@ -207,23 +203,40 @@
 		\end{tabular}
 		\label{tab:results:bounds}
 	\end{table}
+
+ 	To segment the different phases, a histogram of the intensities is made, shown in Figure \ref{fig:results:histogram_segmentation}. Two clear peaks can be observed around $0.35$ and $0.70$ relative intensity. The first peak is assumed to originate from the graphite (phase 1), which was blue. We note that also the voids due to cracks appear light blue and will be incorrectly categorized as graphite. The second peak is assumed to originate from the iron matrix (phase 2), and constitutes a majority of the spectrum. The molybdenum (phase 3) is assumed to be contained in the remaining part of the spectrum, since only three non-void phases are expected in the ductile steel.
  	
-	Based on the histogram thresholds values in the relative intensity are chosen heuristically, and are shown in Table \ref{tab:results:bounds}. Based on these values, the image is segmented, which is shown in Figure \ref{fig:results:segmentation}. Perhaps with exception to the separation between the graphite and internal cavities, which are both shown as phase 1, the segmentation seems somewhat successful when compared to the cropped "raw" data in Figure \ref{fig:results:slices_raw}. We can now also see that there is a layer on the surface of the sample which is classified as phase 1. Perhaps this is a layer of oxidized iron which has a different cross-section than the iron. Alternatively, these pixels are not completely covered by the sample and so they will be partially illuminated by rays coming directly from the source and hence artificially increase the intensity. This is however opposite to what is being observed.
-	
-	\begin{figure}[h]
+ 	\textcolor{black}{There is no clear peak corresponding to phase 3, unlike phases 1 and 2. The transitions between phases are also unclear. For example, the distance between peaks spans more than one third of the spectrum. However, because the $y$-axis uses a logarithmic scale, the number of pixels in this transitional region is lower than it appears in the figure. More radiographs might clarify the separation and make the molybdenum peak more distinct.}
+ 	
+ 	\textcolor{black}{The laboratory source is polychromatic, which makes silicon and graphite harder to distinguish because their attenuation cross-sections are similar, particularly at higher energies (see Figure \ref{fig:introduction:attenuation}). This may contribute to the poor segmentation and the large ``clumps.''}
+
+	\begin{figure*}
 		\centering
-		\includegraphics[width=0.95\columnwidth]{chunk_3d.png}
-		\caption{The figure shows a 3D-rendering of the outlying components of the phase 1 segmentation. The big blue chunk consists of the external surface and a region of broken graphite grains. Also the smallest volumes are shown, which consists of many individual pixels, which cannot be interpreted as whole graphite grains.}
-		\label{fig:results:big_grain}
-	\end{figure}
+		\includegraphics[width=0.95\textwidth]{segmentations.png}
+		\caption{Segmentation of the image based on the thresholds in Table \ref{tab:results:bounds}. Compared to the raw image in Figure \ref{fig:results:slices_raw}, we can see the effects of the cropping in the z-direction. We can also see the separation between the matrix and the graphite and the matrix and the molybdenum. Also, around the exterior of the sample there is a clear orange line, which is unexpected, as the graphite is spherical.}
+		\label{fig:results:segmentation}
+	\end{figure*}
+ 	
+	\textcolor{black}{Table \ref{tab:results:bounds} lists the threshold values chosen heuristically from the intensity histogram. The resulting segmentation is shown in Figure \ref{fig:results:segmentation}. Except for the graphite and internal cavities, which are both classified as phase 1, the segmentation appears reasonably successful compared with the cropped raw data in Figure \ref{fig:results:slices_raw}. A layer on the sample surface is also classified as phase 1. This may be oxidized iron with a different cross-section from the iron matrix. Alternatively, these pixels may be only partly covered by the sample and thus receive some direct illumination, artificially increasing their intensity. Another possibility is that the sample is not perfectly cylindrical.}
+	
+%	\begin{figure}[h]
+%		\centering
+%		\includegraphics[width=0.95\columnwidth]{chunk_3d.png}
+%		\caption{The figure shows a 3D-rendering of the outlying components of the phase 1 segmentation. The big blue chunk consists of the external surface and a region of broken graphite grains. Also the smallest volumes are shown, which consists of many individual pixels, which cannot be interpreted as whole graphite grains.}
+%		\label{fig:results:big_grain}
+%	\end{figure}
 
 	\subsection{Qualitative analysis of graphite grains}
-	To investigate the graphite grains, and how they are deformed, phase 1 is extracted and labeled based on connected components. Unfortunately, due to the coarse pixel size and the difficulty in separating the void and graphite phases, this results in one very large connected component, and some very small components, which are shown in \ref{fig:results:big_grain}. The outliers consist of the biggest volume component, and all components occupying less than $3^3$ pixels, corresponding to circa $0.6\text{fm}{}^3$. The remaining grains are analyzed, their volumes are shown in the histogram in Figure \ref{fig:results:grains:histogram_volume}. The majority of grains seems to have volume less than circa $300\text{fm}{}^3$, which seems to be a natural barrier. There are some grains with larger volumes, and perhaps it would be interesting to look at those volumes. I suspect they consist of two or more grains which have merged.
+	To investigate the graphite grains, and how they are deformed, phase 1 is extracted and labeled based on connected components as described in section \ref{sec:method:segment}. Malformed and poorly segmented grains are filtered. Firstly, grains with poor aspect ratio, which is given by the ratio between the largest and smallest eigenvalue, are removed. This includes grains caught on the top or bottom of the sample, or those on the surface. The thresholds are set to $2/3$ and $3/2$, respectively. Recall that a perfect sphere has aspect ratio of $1$. Finally, grains are filtered based on their volume, with lower and upper bounds set to $3^3$ and $5\cdot10^{4}$ voxels. 
+	 
+	%Unfortunately, due to the coarse pixel size and the difficulty in separating the void and graphite phases, this results in one very large connected component, and some very small components, which are shown in \ref{fig:results:big_grain}. The outliers consist of the biggest volume component, and all components occupying less than $3^3$ pixels, corresponding to circa $0.6\text{fm}{}^3$.
+	
+	\textcolor{black}{The remaining grains are analyzed, and their volumes are shown in Figure \ref{fig:results:grains:histogram_volume}. Most grains have a volume below approximately $200\text{fm}{}^3$, suggesting a natural cutoff.} %There are some grains with larger volumes, and perhaps it would be interesting to look at those volumes. I suspect they consist of two or more grains which have merged.
 	
 	\begin{figure}
 		\centering
 		\includegraphics[width=0.95\columnwidth]{histogram_grains_volume.png}
-		\caption{Volume histogram of filtered grains. Note that the volume is in $\text{fm}{}^3$, i.e. $10^{-15}\text{m}{}^3$, and the double log-scale. There seems to be a natural cut-off in size at around $300\text{fm}{}^3$, and some outliers remain beyond this point.}
+		\caption{Volume histogram of filtered grains. Note that the volume is in $\text{fm}{}^3$, i.e. $10^{-15}\text{m}{}^3$, and the double log-scale. There seems to be a natural cut-off in size at around $200\text{fm}{}^3$, and some outliers remain beyond this point.}
 		\label{fig:results:grains:histogram_volume}
 	\end{figure}
 	
@@ -234,9 +247,25 @@
 		\label{fig:results:grains:histogram_direction}
 	\end{figure*}
 	
-	Figure \ref{fig:results:grains:histogram_direction} shows a histogram of the components of the principal direction of the filtered grains. We can immediately see that in the z-direction there is a large chunk around $1$, indicating that some grains are elongated along the z-direction. In fact, more than $20\%$ of grains have a principal direction with z-component of at least $0.96$. While not surprising, this information is critical as it verifies that the graphite nodules transfer a part of the load. By analyzing the radius of the nodules in the xy-plane and comparing it to the radius in the z-direction it would be possible to estimate the strain of the nodules, assuming they were spherical initially. However, that might overestimate the strain, as the nodules would be slightly smaller in the xy-plane due to the Poisson effect.
+	Figure \ref{fig:results:grains:histogram_direction} shows a histogram of the components of the principal direction of the filtered grains. We can immediately see that in the z-direction there is a large group around $1$, indicating that some grains are elongated along the z-direction. In fact, more than $30\%$ of grains have a principal direction with z-component of at least $0.96$. While not surprising, this information is critical as it verifies that the graphite nodules transfer a part of the load.
 	
-	Along the x- and y-direction there seems to be no preferred direction, and they seem to be normally distributed around 0. This makes sense, as there has been no deformation in that direction. There is however a small peak around $-1$, which may perhaps be due to the poisson effect, that is the stretching of the iron matrix causes some grains to compress in the orthogonal direction.
+	\textcolor{black}{Along the $x$- and $y$-directions, there appears to be no preferred orientation; the components are normally distributed around 0. This is consistent with the absence of deformation in those directions. A small peak around $-1$ may be due to the Poisson effect: stretching of the iron matrix may compress some grains in the orthogonal direction.}
+	
+	The graphite grains aligned along $z$-axis can be used to gauge the strain in the bulk of the material. Let us assume that the grains are perfectly spherical initially, and that their volume doesn't change during the loading. Again, Figure \ref{fig:results:grains:histogram_direction} motivates this assumption, since the principal direction components in the x-and y-direction are normally distributed around $0$. Also, we expect no loss of mass, although it's not inconceivable that the graphite would diffuse into the iron matrix. The initial length of each graphite along the $z$-direction is taken as the radius of the perfect sphere with equal volume, $\tilde{r}_0$. The current length is estimated as the length of the principal axis, $l_{p1}$. We then estimate the strain along the $z$-direction, i.e. $\epsilon_{zz}$, via
+	\begin{equation*}
+		\epsilon_{zz} = \frac{l_{p1} - \tilde{r}_0}{\tilde{r}_0}.
+	\end{equation*}
+	
+	\textcolor{black}{Figure \ref{fig:results:grains:histogram_strain} shows the estimated strain for grains whose principal axes are aligned with the $z$-direction by at least $0.80$. The data suggest that the grains are strained by about $15\%$. It would be useful to compare this estimate with the sample's loading history.}
+	
+	
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.95\columnwidth]{histogram_grains_strain.png}
+		\caption{Histogram of the estimated strain in grains with principal alignment along the $z$-axis of at least $0.80$. The strain is measured assuming no volume change, and that all grains are initially perfectly spherical.}
+		\label{fig:results:grains:histogram_strain}
+	\end{figure}
+	
 	
 	
 	% • You should try to segment the different phases (and show results of this) and do measurements on at least one phase (the graphite, for example), perhaps more, and present the results of these (and describe how you got them) in the terms of, for example, averages and standard deviations of the distributions, and graphs.
@@ -279,8 +308,10 @@
 %	- Briefly describe what the segmentation and measurements show, including limitations such as resolution, artifacts, partial particles at volume boundaries, or uncertain phase identification.
 	
 	\section{Conclusions}
-	In this experiment a small deformed ductile steel sample, which had been subjected to a tensile loading, was analyzed using tomography. The images were post-processed in MATLAB, where thresholding and image segmentation was used to further analyze the deformation. A preliminary analysis of the raw data showed that the spherical grains where visibly elongated along the direction of loading. The grains were labeled based on their connectivity, which allowed for an analysis of the principal direction of the grains, which indeed showed a preference along the direction of loading. It also showed some preference to contraction in the orthogonal plane.
-
+	\textcolor{black}{In this experiment, tomography was used to analyze a small ductile-steel sample that had been subjected to tensile loading. The images were post-processed in MATLAB, and thresholding and segmentation were used to analyze the deformation. A preliminary analysis of the raw data showed that the spherical grains were elongated along the loading direction. The grains were labeled by connectivity, and their principal directions showed a preference for alignment with the loading direction. The estimated strains were normally distributed around $15\%$. Further analysis should compare these estimates with the sample's loading history.}
+	
+	\textcolor{black}{The segmentation was acceptable, but could perhaps be improved by adjusting the source energy. This might enable better separation of silicon, graphite, and void phases. Decreasing the flux and exposure time might also allow for a smaller focal spot, reducing the aberrations at the top and bottom of the sample.}
+	
 	\section*{Postscript}
 
 	
@@ -288,9 +319,45 @@
 	\bibliography{refs.bib}
 	
 %	
-%	\clearpage
-%	\appendix
-%	\onecolumn
+\clearpage
+\appendix
+\onecolumn
+\section{Segmentation algorithm}
+
+\begin{algorithm}[H]
+	\caption{3D segmentation of phase 1}
+	\label{alg:phase1-segmentation}
+	\begin{algorithmic}[1]
+		\Require Sliced data $D$, binary mask $M$
+		\Ensure Segmentation labels $L$
+		
+		\State $B \gets \Call{uint8}{D}$
+		\Comment{Convert input data to 8-bit integers}
+		\State Set $B_i \gets 0$ wherever $M_i = 0$
+		\State Set $B_i \gets 1$ wherever $M_i = 1$
+		\Comment{Apply the binary mask}
+		\State $B \gets \Call{bwareaopen}{B, 10}$
+		\Comment{Remove connected components smaller than 10 voxels}
+		
+		\State $d \gets \Call{bwdist}{1-B}$
+		\Comment{Compute the distance transform inside the foreground}
+		\State $d' \gets \Call{imhmax}{d, 2}$
+		\Comment{Suppress shallow maxima}
+		\State $P \gets \Call{imregionalmax}{d', 26}$
+		\Comment{Find regional maxima using 26-connectivity}
+		\State $Q \gets \Call{bwlabeln}{P, 26}$
+		\Comment{Label the maxima to use as watershed markers}
+		
+		\State $W \gets \Call{imimposemin}{-d, Q>0, 26}$
+		\Comment{Impose the markers as minima on the inverted distance map}
+		\State $L \gets \Call{watershed}{W, 26}$
+		\Comment{Watershed segmentation with 26-connectivity}
+		\State Set $L_i \gets 0$ wherever $B_i = 0$
+		\Comment{Restrict labels to the foreground}
+		\State \Return $L$
+	\end{algorithmic}
+\end{algorithm}
+\twocolumn
 %	\pagestyle{empty}
 %	\section{Uniaxial Tensile Test of Polycarbonate Sample} \label{app:report1}
 %	\includepdf[pages=-, pagecommand={}]{../../experiment1/manuscripts/main_simple.pdf}

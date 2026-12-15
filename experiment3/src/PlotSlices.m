@@ -1,4 +1,8 @@
-function [t] = PlotSlices(fig, pl_data, sl1_x, sl2_y, sl3_z)
+function [t] = PlotSlices(fig, pl_data, sl1_x, sl2_y, sl3_z, clims)
+if (nargin < 6)
+    clims = [0, 1];
+end
+
 % Get sizes
 [NX, NY, NZ] = size(pl_data);
 
@@ -23,6 +27,7 @@ daspect([1, 1, 1]);
 xticks({});
 yticks({});
 title(sprintf("(%i,:,:)", sl1_x));
+clim(clims);
 hold("on");
 plot([sl2_y, sl2_y], [1, NZ], 'k--');
 plot([1, NY], [sl3_z, sl3_z], 'k--');
@@ -36,6 +41,7 @@ daspect([1, 1, 1]);
 xticks({});
 yticks({});
 title(sprintf("(:,%i,:)", sl2_y));
+clim(clims);
 hold("on");
 plot([sl1_x, sl1_x], [1, NZ], 'k--');
 plot([1, NY], [sl3_z, sl3_z], 'k--');
@@ -49,6 +55,7 @@ daspect([1, 1, 1]);
 xticks({});
 yticks({});
 title(sprintf("(:,:,%i)", sl3_z));
+clim(clims);
 hold("on");
 plot([sl1_x, sl1_x], [1, NY], 'k--');
 plot([1, NX], [sl2_y, sl2_y], 'k--');
