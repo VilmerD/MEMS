@@ -1,0 +1,41 @@
+\begin{tikzpicture}[
+	>=Stealth,
+	line cap=round,
+	line join=round,
+	every node/.style={font=\small},
+	scale=1.5
+	]
+	
+	% Coordinates
+	\coordinate (S) at (3.6,2.0);      % source / ray origin
+	\coordinate (C) at (6.0,2.0);      % detector centre
+	\coordinate (P) at (6.0,3.15);     % detector hit point
+	
+	% Central ray and source-to-detector distance
+	\draw[red, ->] (1.3,2.0) -- (S) %;
+		node[midway, below] {Incident Beam};
+	\draw[blue] (S) circle (0.05) %
+		node[above, xshift=-0.5cm] {Sample};
+	\draw[black, dotted] (S) -- (C);
+	\draw[<->] ($(S)-(0,0.4)$) -- ($(C)-(0,0.4)$)
+		node[midway, below] {$D_{SD}$};
+	
+	% Oblique ray and detector
+	\draw[purple,->] (S) -- (P)%
+		node[midway, above, sloped] {Scattered Beam};
+	\draw[green!60!black, line width=1.5] (C |- 0,1.2) -- (C |- 0,3.5)
+		node[above] {Detector};
+	
+	% Projection coordinate p
+	\draw (P) -- ++(0.13,0); %
+	\draw[<->] (6.2,2.0) -- (6.2,3.15)
+		node[midway,right] {$p$};
+	
+	% Angle 2 theta
+	\draw pic[
+		draw,
+		angle radius=0.8cm,
+		angle eccentricity=1.35,
+		"$2\theta$"
+	] {angle=C--S--P};
+\end{tikzpicture}
