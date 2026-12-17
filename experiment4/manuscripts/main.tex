@@ -82,7 +82,7 @@
 	\end{frontmatter}
 	
 	\section{Introduction \& Method}
-	The purpose of this experiment is to analyze the WAXS data from an in-situ tensile test of a polycarbonate sample. The experiment was performed at the MAXIV beam-line using a custom-built rig. A force transducer and linear displacement sensor was used to measure the macroscopic loading behavior, with a fixed load rate of $0.01$ mm/min. Scattering was performed for 30 points spaced evenly along the vertical center-line of the sample, although only scattering data from one point will be analyzed in this report. To calibrate the scattering data, the background signal was measured by removing the sample from the beam.
+	The purpose of this experiment is to analyze the WAXS data from an in-situ tensile test of a polycarbonate sample. The experiment was performed at the MAXIV beam-line using a custom-built rig. A force transducer and linear displacement sensor was used to measure the macroscopic loading behavior, with a fixed load rate of $0.01$ mm/min. Wide-angle X-Ray scattering analysis was performed for 30 evenly spaced points along the vertical center-line of the sample, although only scattering data from one point will be analyzed in this report. To calibrate the images, the background signal was measured by removing the sample from the beam.
 
 	\section{Data Analysis}
 
@@ -108,13 +108,13 @@
 		\caption{Schematic illustration of Bragg's law for diffraction. The beam enters from the left and scatters off the sample placed in the middle. The scattered beam hits the detector, which is placed at a distance of $D_{SD}$ from the sample, at the height $p$.}
 		\label{fig:bragg}
 	\end{figure}
-	X-rays obey the wave-particle duality and hence behaves like waves. When waves interact with particles\footnote{this could be a single atom, a molecule or larger structures such as entire polymer chains, fibers} they scatter in random directions. However, if the particles are structured, waves scattering from different particles will constructively and destructively cohere, depending on the wave length. The directions the scattering is coherent, is governed by Bragg's law,
+	X-rays obey the wave-particle duality and hence behaves like waves. When waves interact with particles\footnote{this could be a single atom, a molecule or larger structures such as entire polymer chains, fibers} they scatter randomly in all directions. However, if the particles are structured, waves scattering from different particles will constructively and destructively cohere, depending on the wave length. Scattering is governed by Bragg's law,
 	\begin{align*}
 		\tan(2\theta) & = \frac{p}{D_{SD}} & q = \frac{4\pi}{\lambda}\sin(\theta) & = \frac{2\pi}{d}
 	\end{align*}
-	see Figure \ref{fig:bragg} for an illustration and definition of the introduced lengths. Note that the characteristic length $d$ must be interpreted based on the sample. For crystalline materials the typical characteristic length is related to the lattice spacing at the point of measurement. For amorphous materials, such as the polycarbonate, the scattering is caused by fibers alignment.
+	see Figure \ref{fig:bragg} for an illustration and definition of the introduced lengths. Note that the characteristic length $d$ must be interpreted based on the sample. For crystalline materials the typical characteristic length is related to the lattice spacing at the point of measurement. For amorphous materials, such as the polycarbonate, scattering is caused by the alignment of fibers.
 	
-	The sample-to detector distance was $376.8\,\text{mm}$, the wavelength of the monochromatic beam was $0.91\text{Å}$, the pixel size of the detector was $172\,\mu\text{m}$, and the center of the beam was found to be at $329.45, \,575.54$ pixels. Since the distance between the sample and detector is relatively small in comparison to the size of the detector (circa $1000\times172\,\mu\text{m}=172\,\text{mm}$), we will be measuring big scattering angles, i.e. WAXS. 
+	The sample-to detector distance was $376.8\,\text{mm}$, the wavelength of the monochromatic beam $0.91\text{Å}$, the pixel size of the detector $172\,\mu\text{m}$, and the center of the beam was found to be at $329.45, \,575.54$ pixels. Since the sample-detector distance is relatively small in comparison to the size of the detector size (circa $1000\times172\,\mu\text{m}=172\,\text{mm}$), we will be measuring big scattering angles, i.e. WAXS. 
 	
 	\section{Results and Discussion}
 	\begin{figure}
@@ -131,7 +131,7 @@
 		\label{fig:results:azimuthal_average}
 	\end{figure*}
 	
-	Figure \ref{fig:results:normalized_data} shows the normalized WAXS images at the 6 load steps marked in the force-displacement data in Figure \ref{fig:results:force_displacement}. At the first load step, i.e. at rest, the scattering seems to be the same for all angles, i.e. isotropic. Even at the second load step, which from the force-displacement data seems to be in the elastic regime, the scattering seems homogeneous. However, as the displacement increases, the peak's intensity in the y-direction (i.e. perpendicular to the loading direction) decreases significantly, while the peak in the x-direction (i.e. parallel to the loading direction) remains. Even as the unloaded state is reached at load step 6 this anisotropy remains, suggesting permanent changes in the material.
+	Figure \ref{fig:results:normalized_data} shows the normalized WAXS images at the 6 load steps marked in the force-displacement data in Figure \ref{fig:results:force_displacement}. At the first load step, i.e. at rest, the scattering appears isotropic, even at the second load step, which from the force-displacement data seems to be in the elastic regime. However, as the displacement increases, the peak's intensity in the y-direction (i.e. perpendicular to the loading direction) decreases significantly, while the peak in the x-direction (i.e. parallel to the loading direction) remains. Even as the unloaded state is reached at load step 6 this anisotropy remains, suggesting permanent changes in the material.
 	
 	\begin{table}
 		\centering
@@ -151,7 +151,7 @@
 		\label{tab:peak_positions_parallel}
 	\end{table}
 	
-	Figure \ref{fig:results:azimuthal_average} shows the average intensity parallel an perpendicular to the loading direction of the sample. We firstly note a clear peak at circa $1.2\text{Å}{}^{-1}$, which is consistent with the findings in \citet{schubach1986structure}. There are also some smaller structures, which are most apparent at the final time steps when measuring perpendicular to the axis of deformation. To characterize the shift, a Gaussian curve is fit to each curve; position, intensity and width data are shown in Tables \ref{tab:peak_positions_parallel}\&\ref{tab:peak_positions_perpendicular}. Ideally a Gaussian would be fit to each characteristic peak and to the background information, but that's outside the scope for this lab report, c.f. \cite{engqvist2016measurement} for a deeper investigation into the same dataset.
+	Figure \ref{fig:results:azimuthal_average} shows the average intensity parallel and perpendicular to the loading direction of the sample. We firstly note a clear peak at circa $1.2\text{Å}{}^{-1}$, which is consistent with the findings in \citet{schubach1986structure}. There are also some smaller structures, which are most apparent at the final time steps when measuring perpendicular to the axis of deformation. To characterize the shift, a Gaussian curve is fit to each curve; position, intensity and width data are shown in Tables \ref{tab:peak_positions_parallel}\&\ref{tab:peak_positions_perpendicular}. Ideally a Gaussian would be fit to each characteristic peak and to the background information, but that's outside the scope for this lab report, c.f. \cite{engqvist2016measurement} for a deeper investigation into the same dataset.
 	
 	\begin{table}
 		\centering
@@ -171,7 +171,7 @@
 		\label{tab:peak_positions_perpendicular}
 	\end{table}
 	
-	We also note that parallel to the loading, the peak seems to remain in intensity and position throughout the experiment, with small changes between load step 4 and 5, which corresponds to maximum displacement. Interestingly, comparing the peak intensity at the first and last time step, we see some indications of plastic deformation, as the peak does not recover when the sample is unloaded. The decreases occurs between step 4 and 5, which is when the plastic deformation is initiated. The width also decreases by circa $10\%$, which suggests that there is some process which aligns the fibers. Alternatively, or perhaps in combination, there are several peaks, and the peak at $1.2\text{Å}{}^{-1}$ is moving due strain.
+	We also note that parallel to the loading, the peak seems to remain in intensity and position throughout the experiment, with small changes between load step 4 and 5, which corresponds to maximum displacement. Interestingly, comparing the peak intensity at the first and last time step, we see some indications of plastic deformation, as the peak does not recover when the sample is unloaded. The decrease in peak intensity occurs between step 4 and 5, which could be when the plastic deformation is initiated. The width also decreases by circa $10\%$, which suggests that there is some process which aligns the fibers. Alternatively, or perhaps in combination, there are several peaks, and the peak at $1.2\text{Å}{}^{-1}$ is moving due strain.
 	
 	In the perpendicular direction the peak position and height is similar to that measured in the parallel direction, for first time step, i.e. when the sample is at rest. However, as the load increases, the peak both shifts in amplitude and slightly in position. We could use this information to estimate the strain of this structure, c.f. \citet{engqvist2016measurement}. The best explanation to this anisotropic behavior is that the fibers align with the direction of loading, and remain even when unloaded.
 	
